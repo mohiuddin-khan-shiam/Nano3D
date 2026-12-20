@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.keras
+*.h5
+*.npy
+*.mp4
+*.avi
+.env
+kaggle.json
+access_token
