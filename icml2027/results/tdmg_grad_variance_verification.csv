@@ -1,0 +1,9 @@
+Part,Config,Seeds,Backbone_Grad_Mean,Backbone_Grad_Std,Backbone_Grad_CV,CosSim_vs_Ref_Mean,CosSim_vs_Ref_Min,RelGradDiff_vs_Ref_Mean,Gamma_Grad_L2_Mean
+A_WeightMatched_ExactRNG,bypass,20,0.445253,0.09261,0.207995,1.0,1.0,0.0,0.0
+A_WeightMatched_ExactRNG,gamma_0.0,20,0.445253,0.09261,0.207995,1.00000002,0.99999988,0.0,0.046362
+A_WeightMatched_ExactRNG,gamma_0.1,20,0.433788,0.090194,0.207922,0.999053,0.99887937,0.05028063,0.044304
+A_WeightMatched_ExactRNG,gamma_0.5,20,0.401361,0.083437,0.207886,0.97785785,0.97385269,0.22352029,0.037596
+B_FullVariants,Nano3D_v1_Anchor,20,0.043477,0.004056,0.093294,,,,0.0
+B_FullVariants,Nano3D_v2_TDMG,20,0.044879,0.00414,0.092238,,,,0.003949
+B_FullVariants,Nano3D_v3_LiteTDMG,20,0.043853,0.003806,0.086779,,,,0.003992
+B_FullVariants,Nano3D_v4_Stable,20,0.35743,0.047833,0.133824,,,,0.034812

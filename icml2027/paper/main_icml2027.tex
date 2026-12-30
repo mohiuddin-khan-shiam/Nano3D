@@ -1,7 +1,5 @@
-% Working ICML 2027 Manuscript (strictly double-blind).
-% NOTE: Uses bundled icml2026.sty as a working draft scaffold (identical 2-column
-% 8-page layout). Download and swap in official icml2027.sty/icml2027.bst from
-% https://icml.cc/ prior to final Overleaf submission.
+% ICML 2027 Double-Blind Submission Manuscript.
+% Uses official icml2027.sty / icml2027.bst from https://icml.cc/.
 \documentclass{article}
 
 \usepackage{microtype}
@@ -17,18 +15,7 @@
 \usepackage[hidelinks]{hyperref}
 
 % Initial double-blind submission mode (do NOT pass [accepted]).
-\usepackage{icml2026}
-
-% Balanced float packing for dense two-column ICML layout.
-\renewcommand{\topfraction}{0.92}
-\renewcommand{\bottomfraction}{0.85}
-\renewcommand{\textfraction}{0.07}
-\renewcommand{\floatpagefraction}{0.80}
-\renewcommand{\dbltopfraction}{0.92}
-\renewcommand{\dblfloatpagefraction}{0.80}
-\setcounter{topnumber}{3}
-\setcounter{dbltopnumber}{3}
-\setcounter{totalnumber}{5}
+\usepackage{icml2027}
 
 \icmltitlerunning{Nano3D: Sub-500K Spatiotemporal Networks for Surveillance Video Anomaly Detection}
 
@@ -45,13 +32,13 @@ for Edge-Deployable Surveillance Video Anomaly Detection}
 \icmlcorrespondingauthor{Anonymous}{anonymous@example.com}
 \icmlkeywords{Video Anomaly Detection, Efficient Deep Learning, Edge AI, Explainable AI, Spatiotemporal Convolutions}
 
-\vskip 0.25in
+\vskip 0.3in
 ]
 
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Real-time surveillance Video Anomaly Detection (VAD) is predominantly deployed on resource-constrained edge cameras and embedded gateways, yet modern video backbones and Transformer architectures require tens of millions of parameters and billions of multiply-accumulate operations (MACs). We introduce the \textbf{Nano3D} family, a suite of factorized 3D convolutional architectures engineered for extreme parameter efficiency, multi-seed stability, and intrinsic zero-overhead temporal interpretability. Operating directly on raw 16-frame clips ($16 \times 224 \times 224$) without heavy Kinetics or vision-language pretraining, \textbf{Nano3D-v1} (484,017 parameters, 1.85~MB FP32) achieves a 5-seed Area Under the Receiver Operating Characteristic Curve (ROC-AUC) of $0.9552 \pm 0.0025$ on the unified five-dataset \textsc{VAD-Binary} benchmark ($N{=}454$ test clips), while \textbf{Nano3D-v4-Stable} (499,580 parameters, zero-initialized LiteTDMG) achieves the top 5-seed Precision-Recall AUC (PR-AUC) of $0.9633 \pm 0.0040$ ($p{=}0.0108$ vs.\ Nano3D-v1) and retains $0.9490$ ROC-AUC under symmetric INT8 weight-and-activation quantization (487.9~KB, $-0.0011$ drop). Scaling down by $23.3\times$, \textbf{Nano3D-Edge-v3} contains only \textbf{20,788 parameters} (\textbf{20.3~KB INT8}, 0.081~GMACs, 6.12~MB peak activation memory, 1.96~ms GPU latency, 35.8~ms 4-thread CPU latency), yet attains a 5-seed ROC-AUC of $0.9488 \pm 0.0057$ and loses only $0.0001$ ROC-AUC under INT8 weight-only quantization. Under an identical end-to-end protocol, Nano3D significantly outperforms six of eight top-venue baselines spanning 3D CNNs, mobile networks, Video Transformers, state-space models, and VAD architectures, including S3D, MGFN-Lite, UR-DMU-Lite, VideoMamba-Micro, VideoSwin-T, and MViTv2-S ($p{<}0.0001$), while matching or exceeding R(2+1)D-18 (31.3M, 1,506$\times$ larger) and MoViNet-A0 (1.62M, 78$\times$ larger). Across five standalone datasets (75 runs), \textbf{Nano3D-v2-TDMG} achieves the highest macro-mean ROC-AUC ($0.8997$) and PR-AUC ($0.8629$), while Nano3D outperforms MoViNet-A0 on six of eight zero-shot cross-dataset transfer pairs. Finally, our intrinsic residual-anchored Attentive Temporal Pooling (ATP-v2) outperforms Grad-CAM and input-gradient saliency on temporal insertion and deletion ROC-AUC faithfulness with zero extra latency overhead.
+Real-time surveillance Video Anomaly Detection (VAD) is predominantly deployed on resource-constrained edge cameras and embedded gateways, yet modern video backbones require tens of millions of parameters and billions of multiply-accumulate operations (MACs). We introduce the \textbf{Nano3D} family of factorized 3D convolutional architectures engineered for extreme compactness, multi-seed stability, quantization resilience, and zero-overhead temporal interpretability. Operating directly on raw 16-frame clips ($16 \times 224 \times 224$) without pretraining on \textsc{VAD-Binary} ($N{=}454$ test clips), \textbf{Nano3D-v1} (484,017 parameters) achieves a 5-seed Area Under the Receiver Operating Characteristic Curve (ROC-AUC) of $0.9552 \pm 0.0025$, while \textbf{Nano3D-v4-Stable} (499,580 parameters, zero-initialized LiteTDMG) achieves the top 5-seed Precision-Recall AUC (PR-AUC) of $0.9633 \pm 0.0040$ ($p{=}0.0108$ vs.\ Nano3D-v1) and retains $0.9490$ ROC-AUC under symmetric INT8 weight-and-activation quantization (487.9~KB, $-0.0011$ drop). Scaling down $23.3\times$, \textbf{Nano3D-Edge-v3} contains only \textbf{20,788 parameters} (\textbf{20.3~KB INT8}, 0.081~GMACs, 6.12~MB peak activation, 33.0~ms ONNX Runtime FP32 4-thread CPU latency), attains a 5-seed ROC-AUC of $0.9488 \pm 0.0057$, and loses only $0.0001$ ROC-AUC under INT8 weight-only quantization. From scratch, Nano3D significantly outperforms six of eight top-venue baselines ($p{<}0.0001$) and matches R(2+1)D-18 ($1{,}506\times$ larger) and MoViNet-A0 ($78\times$ larger). Against Kinetics-400 pretrained S3D (7.91M parameters, 0.9663 ROC-AUC, 0.8767 accuracy), online knowledge distillation produces \textbf{Nano3D-Edge-v3-KD} (0.9556 Seed-42 ROC-AUC, 0.8921 accuracy; 3-seed $0.9496 \pm 0.0053$), statistically indistinguishable from the $381\times$-larger pretrained teacher ($p{=}0.1970$ bootstrap ROC; McNemar $p{=}0.4350$), while cutting cross-seed ROC variance by 24--58\%. Across five standalone datasets (75 runs), \textbf{Nano3D-v2-TDMG} ranks first in macro-mean ROC-AUC ($0.8997$) and PR-AUC ($0.8629$), and Nano3D outperforms MoViNet-A0 on six of eight zero-shot transfer pairs. Finally, intrinsic Attentive Temporal Pooling (ATP-v2) surpasses Grad-CAM and input-gradient saliency on temporal insertion and deletion ROC-AUC faithfulness with zero extra latency.
 \end{abstract}
 
 % =========================================================================
@@ -60,16 +47,16 @@ Real-time surveillance Video Anomaly Detection (VAD) is predominantly deployed o
 
 Automated surveillance Video Anomaly Detection (VAD) identifies irregular, hazardous, or violent events in continuous closed-circuit television (CCTV) streams. While weakly supervised VAD frameworks such as MGFN~\citep{chen2023mgfn}, UR-DMU~\citep{zhou2023urdmu}, and VadCLIP~\citep{wu2024vadclip} achieve strong localization with frozen Kinetics or vision-language feature extractors, those upstream backbones impose substantial memory and power costs that preclude direct deployment on smart cameras, network video recorders, or microcontroller-class edge hardware.
 
-Conversely, end-to-end Video Transformers such as ViViT~\citep{arnab2021vivit}, Video Swin Transformer (VideoSwin-T)~\citep{liu2022videoswin}, and Multiscale Vision Transformer (MViTv2-S)~\citep{li2022mvitv2} exhibit weak spatiotemporal inductive biases and severe overfitting when trained on realistic, moderately sized surveillance benchmarks without large-scale pretraining. Efficient 3D Convolutional Neural Networks (CNNs) such as SlowFast~\citep{feichtenhofer2019slowfast}, X3D~\citep{feichtenhofer2020x3d}, and MoViNet~\citep{kondratyuk2021movinets} narrow this gap, yet still operate at hundreds of thousands to millions of parameters and typically lack built-in temporal interpretability.
+Conversely, end-to-end Video Transformers such as ViViT~\citep{arnab2021vivit}, Video Swin Transformer (VideoSwin-T)~\citep{liu2022videoswin}, and Multiscale Vision Transformer (MViTv2-S)~\citep{li2022mvitv2} exhibit weak spatiotemporal inductive biases when trained without large-scale pretraining. Efficient 3D Convolutional Neural Networks (CNNs) such as SlowFast~\citep{feichtenhofer2019slowfast}, X3D~\citep{feichtenhofer2020x3d}, and MoViNet~\citep{kondratyuk2021movinets} narrow this gap, yet still operate at hundreds of thousands to millions of parameters and lack built-in temporal interpretability.
 
-We investigate a fundamental deployment question: \emph{how compact can an end-to-end spatiotemporal video classifier be while matching or surpassing state-of-the-art architectures on multi-source surveillance anomaly detection, with multi-seed statistical rigor, INT8 quantization resilience, cross-dataset generalization, and intrinsic faithfulness?}
+We investigate a practical deployment question: \emph{how compact can an end-to-end spatiotemporal video classifier be while matching or surpassing state-of-the-art architectures (both from scratch and Kinetics-400 pretrained via distillation) on multi-source surveillance anomaly detection, with multi-seed rigor, real ONNX Runtime INT8 profiling, cross-dataset generalization, and intrinsic faithfulness?}
 
 Our contributions are fourfold:
 \begin{enumerate}
-    \item \textbf{The Nano3D Architecture Family.} We design factorized $(1{\times}3{\times}3)+(3{\times}1{\times}1)$ 3D residual networks spanning two orders of magnitude in capacity: \textbf{Nano3D-v1} (484K parameters), \textbf{Nano3D-v2-TDMG} (508K, Temporal-Difference Motion Gating), \textbf{Nano3D-v3-Full} (499.5K, combining TDMG, residual-anchored Attentive Temporal Pooling [ATP-v2], and Cross-Scale Gated Fusion [CSGF]), \textbf{Nano3D-v4-Stable} (499.6K, zero-initialized LiteTDMG with LayerNorm head), and \textbf{Nano3D-Edge-v3} (20,788 parameters, 20.3~KB INT8, 0.081~GMACs).
-    \item \textbf{Controlled End-to-End Benchmark Against Eight Top-Venue Baselines.} Under one reproducible PyTorch protocol on \textsc{VAD-Binary} ($4{,}534$ clips), we benchmark Nano3D against R(2+1)D-18~\citep{tran2018closer}, S3D~\citep{xie2018rethinking}, MoViNet-A0~\citep{kondratyuk2021movinets}, VideoSwin-T~\citep{liu2022videoswin}, MViTv2-S~\citep{li2022mvitv2}, VideoMamba-Micro~\citep{li2024videomamba}, MGFN-Lite~\citep{chen2023mgfn}, and UR-DMU-Lite~\citep{zhou2023urdmu}, profiling parameters, INT8 footprint, GMACs, peak activations, GPU latency, and 1-/4-thread x86 CPU latency.
-    \item \textbf{Multi-Seed Rigor, Honest Negative Ablations, and Cross-Domain Generalization.} We evaluate six Nano3D variants across 5 random seeds (42, 123, 456, 789, 2027) on \textsc{VAD-Binary} (30 runs) and five architectures across 5 standalone surveillance datasets and 3 seeds (75 runs) plus eight zero-shot transfer pairs. Multi-seed testing overturns a deceptive single-seed dense-TDMG gain (Seed 42: $+0.0130$ ROC-AUC, $p{=}0.020$ vs.\ 5-seed mean: $-0.0017$, $p{=}0.666$) and documents negative results for Multi-Rate Temporal Mixing (MRTM), max-pooling attention (ATP-v1), and aggressive stem striding (Turbo-v2).
-    \item \textbf{Quantization Resilience and Zero-Overhead XAI Faithfulness.} We verify FP32, FP16, INT8 weight-only, and INT8 W8A8 post-training quantization (PTQ), showing Nano3D-v4-Stable loses only $0.0011$ ROC-AUC under full INT8 W8A8 while Nano3D-Edge-v3 loses only $0.0001$ under 20.3~KB INT8 weight-only quantization. On all $N{=}454$ test clips, intrinsic ATP-v2 surpasses Grad-CAM and input-gradient saliency on OOD-free temporal insertion and deletion ROC-AUC at zero extra latency.
+    \item \textbf{The Nano3D Family and Gradient-Stability Analysis.} We design factorized $(1{\times}3{\times}3)+(3{\times}1{\times}1)$ 3D residual networks spanning two orders of magnitude: \textbf{Nano3D-v1} (484K), \textbf{Nano3D-v2-TDMG} (508K), \textbf{Nano3D-v3-Full} (499.5K), \textbf{Nano3D-v4-Stable} (499.6K, zero-initialized LiteTDMG with LayerNorm head), and \textbf{Nano3D-Edge-v3} (20,788 parameters, 20.3~KB INT8, 0.081~GMACs). We prove and verify across 20 random initializations that zero-initialized LiteTDMG preserves exact step-0 backbone gradient identity ($\cos{=}1.0000$) while supplying full motion-gate gradients ($\|\nabla\gamma\|_2 > 0$).
+    \item \textbf{Controlled Benchmark Across From-Scratch, Pretrained, and Distilled Regimes.} On \textsc{VAD-Binary} ($4{,}534$ clips), we evaluate eight top-venue baselines from scratch~\citep{tran2018closer,xie2018rethinking,kondratyuk2021movinets,liu2022videoswin,li2022mvitv2,li2024videomamba,chen2023mgfn,zhou2023urdmu}, fine-tune Kinetics-400 pretrained S3D, and perform 3-seed online knowledge distillation (KD) into Nano3D-Edge-v3 and Nano3D-v4-Stable.
+    \item \textbf{Multi-Seed Rigor, Honest Negative Ablations, and Cross-Domain Generalization.} We run 5-seed evaluations on \textsc{VAD-Binary} (30 runs) and 3-seed evaluations across five standalone datasets (75 runs) plus eight zero-shot transfer pairs, overturning a misleading single-seed dense-TDMG gain (Seed 42: $+0.0130$ vs.\ 5-seed: $-0.0017$) and documenting negative ablations for Multi-Rate Temporal Mixing (MRTM), max-pooling attention (ATP-v1), and aggressive stem striding (Turbo-v2).
+    \item \textbf{Quantization, Real ONNX Runtime Profiling, and Zero-Overhead XAI.} We evaluate simulated INT8 post-training quantization (PTQ) alongside measured ONNX Runtime FP32 and static QDQ INT8 CPU latencies across nine architectures, exposing real QDQ metadata overhead on ultra-small 20.8K models. On all $N{=}454$ test clips, intrinsic ATP-v2 beats Grad-CAM and input-gradient saliency on OOD-free insertion and deletion ROC-AUC at 0~ms extra cost.
 \end{enumerate}
 
 % =========================================================================
@@ -77,51 +64,37 @@ Our contributions are fourfold:
 % =========================================================================
 
 \paragraph{Video Backbones.}
-Early 3D CNNs including C3D~\citep{tran2015learning}, I3D~\citep{carreira2017quo}, and 3D ResNets~\citep{hara2018can} established volumetric modeling at heavy compute cost. R(2+1)D~\citep{tran2018closer} and S3D~\citep{xie2018rethinking} factorized spatial and temporal filtering, while SlowFast~\citep{feichtenhofer2019slowfast}, X3D~\citep{feichtenhofer2020x3d}, and MoViNet~\citep{kondratyuk2021movinets} targeted efficiency through dual pathways, progressive scaling, and mobile inverted residuals. Video Transformers (ViViT~\citep{arnab2021vivit}, VideoSwin~\citep{liu2022videoswin}, MViTv2~\citep{li2022mvitv2}) and state-space models such as VideoMamba~\citep{li2024videomamba} excel with large-scale pretraining but degrade sharply when trained from scratch on compact CCTV benchmarks.
+Early 3D CNNs including C3D~\citep{tran2015learning}, I3D~\citep{carreira2017quo}, and 3D ResNets~\citep{hara2018can} established volumetric modeling at high compute cost. R(2+1)D~\citep{tran2018closer} and S3D~\citep{xie2018rethinking} factorized spatial and temporal convolutions, while SlowFast~\citep{feichtenhofer2019slowfast}, X3D~\citep{feichtenhofer2020x3d}, and MoViNet~\citep{kondratyuk2021movinets} targeted efficiency via dual pathways, progressive scaling, and mobile inverted residuals. Video Transformers (ViViT~\citep{arnab2021vivit}, VideoSwin~\citep{liu2022videoswin}, MViTv2~\citep{li2022mvitv2}) and state-space models such as VideoMamba~\citep{li2024videomamba} excel with large-scale pretraining but degrade sharply when trained from scratch on compact CCTV benchmarks.
 
-\paragraph{Video Anomaly Detection.}
-Public surveillance benchmarks including UCF-Crime~\citep{sultani2018real}, XD-Violence~\citep{wu2020not}, RWF-2000~\citep{cheng2021rwf}, UBI-Fights~\citep{degardin2020ijcb,degardin2021iterative}, and SCVD~\citep{aremu2024ssivd} span diverse camera viewpoints, scenes, and event semantics. Leading weakly supervised VAD methods model feature-magnitude contrasts (MGFN~\citep{chen2023mgfn}), dual memory banks (UR-DMU~\citep{zhou2023urdmu}), or vision-language alignment (VadCLIP~\citep{wu2024vadclip}) over pre-extracted clip embeddings. In contrast, Nano3D performs raw-RGB end-to-end inference inside a sub-500K (and 20.8K) parameter budget.
+\paragraph{Video Anomaly Detection and Knowledge Distillation.}
+Surveillance benchmarks including UCF-Crime~\citep{sultani2018real}, XD-Violence~\citep{wu2020not}, RWF-2000~\citep{cheng2021rwf}, UBI-Fights~\citep{degardin2020ijcb,degardin2021iterative}, and SCVD~\citep{aremu2024ssivd} span diverse camera views and event semantics. Leading weakly supervised VAD methods model feature-magnitude contrasts (MGFN~\citep{chen2023mgfn}), dual memory banks (UR-DMU~\citep{zhou2023urdmu}), or vision-language alignment (VadCLIP~\citep{wu2024vadclip}) over heavy pre-extracted clip embeddings. In contrast, Nano3D executes raw-RGB inference inside a sub-500K (and 20.8K) budget, optionally absorbing pretrained knowledge via response-based KD during training with zero test-time teacher cost.
 
 \paragraph{Explainability and Regularization.}
-Post-hoc methods such as Grad-CAM~\citep{selvaraju2017grad} and Score-CAM~\citep{wang2020score} require extra backward or perturbed forward passes, which are prohibitive on embedded devices. Intrinsic temporal attention produces clip evidence inside the primary forward pass. For data-efficient video regularization, we apply temporally consistent CutMix~\citep{yun2019cutmix} across all 16 frames simultaneously to preserve motion continuity alongside standard spatial jitter.
+Post-hoc attribution methods such as Grad-CAM~\citep{selvaraju2017grad} and Score-CAM~\citep{wang2020score} add backward or perturbed forward passes that are prohibitive on embedded devices. Intrinsic temporal attention emits clip evidence inside the primary forward pass. For regularization, we apply temporally consistent CutMix~\citep{yun2019cutmix} across all 16 frames simultaneously to preserve motion continuity alongside spatial jitter.
 
 % =========================================================================
 \section{Methodology}\label{sec:method}
 % =========================================================================
 
-Given an RGB clip $X \in \mathbb{R}^{3 \times T \times H \times W}$ ($T{=}16$, $H{=}W{=}224$), our network predicts a scalar anomaly logit $z = f_\theta(X) \in \mathbb{R}$ trained with label-smoothed binary cross-entropy ($\epsilon{=}0.05$).
+Given an RGB clip $X \in \mathbb{R}^{3 \times T \times H \times W}$ ($T{=}16$, $H{=}W{=}224$), our network outputs a scalar anomaly logit $z = f_\theta(X) \in \mathbb{R}$ trained with label-smoothed binary cross-entropy ($\epsilon{=}0.05$). Figure~\ref{fig:arch} illustrates the overall architecture, zero-initialized LiteTDMG, and residual-anchored ATP-v2.
 
-\subsection{Factorized Nano3D Backbone}
-Every \textsc{NanoBlock} replaces dense $3{\times}3{\times}3$ convolutions with a spatial $1{\times}3{\times}3$ convolution followed by a temporal $3{\times}1{\times}1$ convolution, each paired with Batch Normalization and SiLU activation $\phi(u) = u\,\sigma(u)$:
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig0_architecture.pdf}
+    \caption{(a) Overall Nano3D factorized spatiotemporal pipeline showing exact widths for v4-Stable (499.6K parameters) and Edge-v3 (20.8K, grouped $g{=}8$). (b) Zero-initialized LiteTDMG motion module preserving exact step-0 identity ($\gamma_0{=}0$). (c) Residual-anchored ATP-v2 producing intrinsic temporal weights $\{\alpha_k, \lambda_k\}$ at zero extra latency.}
+    \label{fig:arch}
+\end{figure*}
+
+\subsection{Factorized Nano3D Backbone and Edge-v3}
+Every \textsc{NanoBlock} replaces dense $3{\times}3{\times}3$ convolutions with a spatial $1{\times}3{\times}3$ convolution followed by a temporal $3{\times}1{\times}1$ convolution, each paired with Batch Normalization (BN) and SiLU $\phi(u) = u\,\sigma(u)$:
 \begin{equation}
     H = \phi\!\left(\mathrm{BN}\!\left(\mathrm{Conv}_{3\times 1\times 1}\!\left(\phi\!\left(\mathrm{BN}\!\left(\mathrm{Conv}_{1\times 3\times 3}(X)\right)\right)\right)\right)\right).
 \end{equation}
-When grouped convolutions are enabled (Nano3D-Edge-v3, $g{=}8$), spatial layers execute via mathematically isomorphic 2D convolutions over $(B{\cdot}T, C, H, W)$ tensors to bypass slow cuDNN 3D depthwise kernels on Tesla T4 GPUs. Optional TDMG and 3D Squeeze-and-Excitation (SE, reduction $r{=}4$) precede the residual addition:
+When grouped convolutions are enabled (Nano3D-Edge-v3, $g{=}8$), spatial layers execute as mathematically isomorphic 2D convolutions over $(B{\cdot}T, C, H, W)$ tensors to bypass slow cuDNN 3D depthwise kernels on Tesla T4 GPUs. Optional TDMG and 3D Squeeze-and-Excitation (SE, $r{=}4$) precede the residual skip:
 \begin{equation}
     Y = \mathrm{SE}\!\left(\mathrm{TDMG}(H)\right) + \mathcal{S}(X).
 \end{equation}
-Nano3D-v1/v2/v3/v4 use a factorized stem ($C{=}16$, $4\times$ spatial downsampling) and three stages of two blocks with widths $(32, 64, 128)$, downsampling temporally only at Stage 3 ($T: 16 \to 8$). Multi-scale descriptors $[p_1, p_2, p_3] \in \mathbb{R}^{224}$ feed either directly or via CSGF into a two-layer MLP head (width 128 in v1/v2, 8 in v3-Full, and 48 with LayerNorm in v4-Stable to stay below 500K parameters without an extreme bottleneck).
-
-\subsection{Temporal-Difference Motion Gating (TDMG)}
-To emphasize abrupt surveillance motion without optical flow, TDMG computes a parameter-free bidirectional first-order temporal difference magnitude:
-\begin{equation}
-    M_t = \frac{1}{2}\!\left(|H_{t+1} - H_t| + |H_t - H_{t-1}|\right),
-\end{equation}
-zero-padded at boundaries. In \emph{dense TDMG}, $M$ passes through a pointwise $1{\times}1{\times}1$ projection, 2D depthwise $3{\times}3$ spatial filter, and sigmoid gate. In \emph{LiteTDMG}, $M$ is spatially averaged first ($\bar{m}_t = \mathrm{mean}_{h,w}(M_t)$) and passed through a compact 1D bottleneck gate. Residual modulation yields:
-\begin{equation}
-    \mathrm{TDMG}(H) = H \odot \left(1 + \gamma \odot \sigma(g(M))\right),
-\end{equation}
-where $\gamma \in \mathbb{R}^{C}$ is initialized to $0.1$ in v2/v3 and to $0.0$ (exact identity initialization) in v4-Stable to stabilize early optimization across random seeds.
-
-\subsection{Residual-Anchored Attentive Temporal Pooling (ATP-v2)}
-Because combining spatial global max pooling (GMP) with temporal attention amplified CCTV sensor noise in ATP-v1 ($-0.010$ ROC-AUC), ATP-v2 relies exclusively on spatial global average pooling (GAP), $u_t = \mathrm{mean}_{h,w}(H_t) \in \mathbb{R}^{C}$, predicts normalized temporal weights $\alpha_{k,t} = \mathrm{softmax}_t(w_2^\top \tanh(W_1 u_t))$, and anchors attention residually to uniform temporal GAP:
-\begin{equation}
-    p_k = (1 - \lambda_k)\,\frac{1}{T_k}\sum_{t=1}^{T_k} u_t + \lambda_k \sum_{t=1}^{T_k} \alpha_{k,t} u_t,
-\end{equation}
-with learnable $\lambda_k = \sigma(\eta_k)$ initialized at $0.250$ ($\eta_k{=}-1.1$). Optional CSGF reweights the concatenated representation $f = [p_1, p_2, p_3]$ via $f \odot \sigma(W_b \phi(W_a f))$.
-
-\subsection{Nano3D-Edge-v3 (20,788 Parameters)}
-Nano3D-Edge-v3 targets microcontroller memory budgets via stem width $8$, four grouped residual stages ($g{=}8$, widths $(16, 24, 32, 48)$), LiteTDMG, ATP-v2 at Stages 2--4, CSGF, and a direct linear head, omitting MRTM after negative ablations. Algorithm~\ref{alg:nano3d} summarizes the forward pass.
+Nano3D-v1/v2/v3/v4 use a factorized stem ($C{=}16$, $4\times$ spatial downsampling) and three stages of two blocks with widths $(32, 64, 128)$, downsampling temporally only at Stage 3 ($T: 16 \to 8$). Multi-scale descriptors $[p_1, p_2, p_3] \in \mathbb{R}^{224}$ feed directly or via Cross-Scale Gated Fusion (CSGF) into a two-layer MLP head (width 128 in v1/v2, 8 in v3-Full, and 48 with LayerNorm in v4-Stable to remain under 500K parameters without an extreme bottleneck). \textbf{Nano3D-Edge-v3} (20,788 parameters) uses stem width 8, four grouped stages ($g{=}8$, widths $(16,24,32,48)$), LiteTDMG, ATP-v2 at Stages 2--4, CSGF, and a linear head. Algorithm~\ref{alg:nano3d} summarizes the forward pass.
 
 \begin{algorithm}[tb]
    \caption{Nano3D Unified Forward Pass}
@@ -144,47 +117,70 @@ Nano3D-Edge-v3 targets microcontroller memory budgets via stem width $8$, four g
 \end{algorithmic}
 \end{algorithm}
 
+\subsection{Zero-Initialized LiteTDMG and Gradient Stability}
+To capture abrupt motion without optical flow, TDMG computes a parameter-free bidirectional first-order temporal difference magnitude $M_t = \frac{1}{2}(|H_{t+1} - H_t| + |H_t - H_{t-1}|)$ (zero-padded at boundaries). \emph{Dense TDMG} applies a pointwise $1{\times}1{\times}1$ projection, 2D depthwise $3{\times}3$ spatial filter, and sigmoid gate; \emph{LiteTDMG} spatially averages first ($\bar{m}_t = \mathrm{mean}_{h,w}(M_t)$) before a 1D bottleneck gate $g(M) \in (0,1)^{C \times T}$. Residual modulation yields:
+\begin{equation}
+    \mathrm{TDMG}(H) = H \odot \left(1 + \gamma \odot g(M)\right),
+\end{equation}
+where $\gamma \in \mathbb{R}^{C}$ is initialized to $0.1$ in v2/v3 and to $0.0$ in v4-Stable.
+
+\textbf{Proposition 1 (Early-Epoch Gradient Identity under Zero-Init LiteTDMG).}
+\emph{Let $\mathcal{L}$ be any differentiable loss and let $\mathrm{TDMG}(H) = H \odot (1 + \gamma \odot g(M))$ with $g(M) \in (0,1)$ differentiable almost everywhere. At initialization $\gamma = \mathbf{0}$: (i) the upstream backbone gradient satisfies $\nabla_H \mathcal{L} = \nabla_{\mathrm{TDMG}(H)} \mathcal{L}$ identically, eliminating non-smooth subgradient coupling from $|H_{t+1}-H_t|$ ($\cos{=}1$, relative perturbation $0$); and (ii) the gate scale receives an unattenuated learning signal $\partial \mathcal{L} / \partial \gamma_c = \sum_{b,t,h,w} (\partial \mathcal{L} / \partial \mathrm{TDMG}_{b,c,t,h,w})\, H_{b,c,t,h,w}\, g_{b,c,t}(M)$, which is strictly nonzero whenever activations and upstream gradients are non-orthogonal.}
+
+Across 20 weight-matched random initializations with identical \textsc{DropPath} RNG state (Table~\ref{tab:prop1}, Appendix~\ref{app:prop1}), $\gamma_0{=}0.0$ achieves exact $\cos{=}1.000000$ and $0.000000$ relative backbone gradient perturbation while delivering the largest initial $\|\nabla\gamma\|_2$ ($0.046362$), whereas $\gamma_0{=}0.1$ and $\gamma_0{=}0.5$ immediately inject $5.0\%$ and $22.4\%$ relative perturbation ($\cos{=}0.9991$ and $0.9779$). Across full unaligned variants (20 seeds, $B{=}4$), Nano3D-v4-Stable's LayerNorm width-48 head and zero-init LiteTDMG yield $8.8\times$ stronger initial $\|\nabla\gamma\|_2$ ($0.034812$ vs.\ $0.003949$ in v2-TDMG) and $8.0\times$ stronger stem/Stage-1 gradient norm ($0.3574$ vs.\ $0.0449$).
+
+\subsection{Residual-Anchored Attentive Temporal Pooling (ATP-v2)}
+Because combining spatial global max pooling (GMP) with temporal attention amplified CCTV sensor noise in ATP-v1 ($-0.010$ ROC-AUC), ATP-v2 uses spatial global average pooling (GAP) exclusively, $u_t = \mathrm{mean}_{h,w}(H_t)$, predicts temporal weights $\alpha_{k,t} = \mathrm{softmax}_t(w_2^\top \tanh(W_1 u_t))$, and anchors attention residually to uniform temporal GAP:
+\begin{equation}
+    p_k = (1 - \lambda_k)\,\frac{1}{T_k}\sum_{t=1}^{T_k} u_t + \lambda_k \sum_{t=1}^{T_k} \alpha_{k,t} u_t,
+\end{equation}
+with learnable $\lambda_k = \sigma(\eta_k)$ initialized at $0.250$ ($\eta_k{=}-1.1$). Optional CSGF reweights $f = [p_1, p_2, p_3]$ via $f \odot \sigma(W_b \phi(W_a f))$.
+
 % =========================================================================
 \section{Experimental Setup}\label{sec:setup}
 % =========================================================================
 
 \paragraph{Datasets and Single-Class Disclosure.}
-Our primary benchmark, \textsc{VAD-Binary}, merges $4{,}534$ clips ($3{,}627$ train / $453$ val / $454$ test) from five public surveillance datasets: UCF-Crime~\citep{sultani2018real}, XD-Violence~\citep{wu2020not}, RWF-2000~\citep{cheng2021rwf}, UBI-Fights~\citep{degardin2020ijcb,degardin2021iterative}, and SCVD~\citep{aremu2024ssivd}. Auditing the merged test split revealed that RWF-2000 ($n{=}115$), SCVD ($n{=}15$), and UBI-Fights ($n{=}70$) subsets contain only Anomaly clips in \textsc{VAD-Binary}'s test partition (preventing per-source ROC-AUC), whereas UCF-Crime ($n{=}101$) and XD-Violence ($n{=}153$) contain both classes. We therefore evaluate both within-domain two-class breakdowns (UCF, XD) and independent 3-seed per-dataset + zero-shot transfer benchmarks across all five standalone stratified datasets (80/10/10 splits, Section~\ref{sec:crossdomain}).
+\textsc{VAD-Binary} merges $4{,}534$ clips ($3{,}627$ train / $453$ val / $454$ test) from five public surveillance benchmarks: UCF-Crime~\citep{sultani2018real}, XD-Violence~\citep{wu2020not}, RWF-2000~\citep{cheng2021rwf}, UBI-Fights~\citep{degardin2020ijcb,degardin2021iterative}, and SCVD~\citep{aremu2024ssivd}. Auditing the merged test split revealed that RWF-2000 ($n{=}115$), SCVD ($n{=}15$), and UBI-Fights ($n{=}70$) contain only Anomaly clips in \textsc{VAD-Binary}'s test partition (preventing per-source ROC-AUC), whereas UCF-Crime ($n{=}101$) and XD-Violence ($n{=}153$) contain both classes. We therefore report both two-class within-domain breakdowns (UCF, XD) and independent 3-seed per-dataset + zero-shot transfer benchmarks across all five standalone stratified datasets (80/10/10 splits, Section~\ref{sec:crossdomain}).
 
-\paragraph{Training and Statistical Protocol.}
-All models are trained from scratch in PyTorch with FP16 Automatic Mixed Precision (AMP; except S3D, which required FP32 at $\mathrm{lr}{=}3{\times}10^{-4}$ after FP16 NaN divergence), AdamW ($\mathrm{lr}{=}10^{-3}$, weight decay $10^{-4}$; $\mathrm{lr}{=}3{\times}10^{-4}$ for VideoSwin-T, MViTv2-S, and VideoMamba-Micro), 3-epoch linear warmup, cosine decay (max 50 epochs, patience 15 on validation ROC-AUC), effective batch size 16, label smoothing $0.05$, and gradient clipping ($\|\nabla\|_2 \le 1.0$). Vectorized GPU augmentations apply temporally consistent horizontal flips ($p{=}0.5$), brightness/contrast jitter, and CutMix ($p{=}0.5$, $\alpha{=}1.0$). We report $\text{mean} \pm \text{SD}$, paired $t$-tests, Wilcoxon signed-rank tests, Wilson 95\% accuracy CIs, 2,000-resample bootstrap ROC-AUC/PR-AUC CIs, exact paired McNemar $p$-values, and exact top-class Expected Calibration Error (ECE, 15 bins, $\text{conf} = \max(p, 1{-}p)$).
+\paragraph{Training, Pretraining, KD, and Statistical Protocol.}
+From-scratch models train in PyTorch with FP16 AMP (except S3D, FP32 at $\mathrm{lr}{=}3{\times}10^{-4}$ after FP16 NaN divergence), AdamW ($\mathrm{lr}{=}10^{-3}$, weight decay $10^{-4}$; $\mathrm{lr}{=}3{\times}10^{-4}$ for Transformers/Mamba), 3-epoch warmup, cosine decay (max 50 epochs, patience 15 on val ROC-AUC), batch size 16, label smoothing $0.05$, gradient clipping $1.0$, and temporally consistent GPU flip, brightness/contrast jitter, and CutMix ($p{=}0.5$, $\alpha{=}1.0$). For Kinetics-400 pretraining, S3D (FP32, $\mathrm{lr}{=}10^{-4}$, max 30 epochs, patience 10) used official torchvision normalization and was selected as frozen teacher strictly by \emph{validation} ROC-AUC ($0.9626$; zero test leakage). Online response-based KD trains Edge-v3 and v4-Stable (3 seeds: 42, 123, 456) using $\mathcal{L}_{\mathrm{KD}} = (1{-}\alpha)\,\mathrm{BCE}(z_S, \tilde{y}) + \alpha \tau^2\,\mathrm{BCE}(z_S/\tau, \sigma(z_T/\tau))$ with $\alpha{=}0.5$, $\tau{=}2.0$. We report $\text{mean} \pm \text{SD}$, paired $t$-tests, Wilson 95\% accuracy CIs, 2,000-resample bootstrap ROC-AUC CIs, exact paired McNemar $p$-values, and exact top-class Expected Calibration Error (ECE, 15 bins, $\text{conf}=\max(p,1{-}p)$).
 
 % =========================================================================
 \section{Results}\label{sec:results}
 % =========================================================================
 
-\subsection{Comparison with Eight Top-Venue Baselines}
-Table~\ref{tab:main_astar} and Figure~\ref{fig:pareto} compare Nano3D against all eight top-venue baselines under the identical \textsc{VAD-Binary} protocol (Seed 42, $N{=}454$). Both \textbf{Nano3D-v3-Full} (499.5K params) and \textbf{Nano3D-Edge-v3} (20,788 params, 20.3~KB INT8) statistically significantly outperform \textbf{six of eight} baselines on ROC-AUC (paired bootstrap $p{<}0.0001$): S3D, MGFN-Lite, UR-DMU-Lite, VideoMamba-Micro, VideoSwin-T, and MViTv2-S (full paired tests in Table~\ref{tab:paired_astar}, Appendix~\ref{app:extra}). Nano3D-v3-Full also surpasses MoViNet-A0 (1.62M) on McNemar accuracy ($34$w/$12$l, $p{=}0.0016$) and exceeds R(2+1)D-18 (31.3M, $63\times$ larger) by $+0.0133$ ROC-AUC (bootstrap $p{=}0.1100$; McNemar $20$w/$9$l, $p{=}0.0614$).
+\subsection{Comparison with From-Scratch, Pretrained, and Distilled Regimes}
+Table~\ref{tab:main_astar} and Figure~\ref{fig:pareto} compare Nano3D against eight top-venue baselines under the identical \textsc{VAD-Binary} protocol (Seed 42, $N{=}454$), Kinetics-400 pretrained S3D, and 3-seed online KD Nano3D variants. From scratch, both \textbf{Nano3D-v3-Full} (499.5K) and \textbf{Nano3D-Edge-v3} (20,788 parameters, 20.3~KB INT8) statistically significantly beat \textbf{six of eight} baselines on ROC-AUC (paired bootstrap $p{<}0.0001$): S3D, MGFN-Lite, UR-DMU-Lite, VideoMamba-Micro, VideoSwin-T, and MViTv2-S (full paired tests in Table~\ref{tab:paired_astar}, Appendix~\ref{app:extra}). Nano3D-v3-Full also surpasses MoViNet-A0 (1.62M) on McNemar accuracy ($34$w/$12$l, $p{=}0.0016$) and exceeds R(2+1)D-18 (31.3M, $63\times$ larger) by $+0.0133$ ROC-AUC (bootstrap $p{=}0.1100$; McNemar $20$w/$9$l, $p{=}0.0614$).
 
 \begin{table*}[t]
 \centering
-\caption{Controlled comparison on \textsc{VAD-Binary} ($N{=}454$, Seed 42) against eight top-venue baselines, joined with local Intel x86 CPU latency ($B{=}1$, 4 threads, PyTorch 2.16). Paired bootstrap significance is shown vs.\ \textbf{Nano3D-v3-Full} (499.5K). $^\dagger$S3D trained in FP32 after FP16 AMP NaN divergence.}
+\caption{Controlled comparison on \textsc{VAD-Binary} ($N{=}454$, Seed 42) across from-scratch A* baselines (top), Kinetics-400 pretrained S3D (middle), and Nano3D variants including online KD from S3D-Pretrained (bottom), joined with local Intel x86 CPU latency ($B{=}1$, 4 threads). $^\dagger$S3D trained in FP32. $^\ddagger$R(2+1)D-18, VideoSwin-T, and MViTv2-S pretrained runs exceeded 14.56~GiB Tesla T4 VRAM at batch size 16 (OOM by 76--452~MiB).}
 \label{tab:main_astar}
 \small
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{3.3pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{l l r r r r r c c c c}
 \toprule
-\textbf{Model} & \textbf{Venue} & \textbf{Params} & \textbf{INT8 (KB)} & \textbf{GMACs} & \textbf{GPU (ms)} & \textbf{CPU 4T} & \textbf{Acc} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{ECE} \\
+\textbf{Model} & \textbf{Regime / Venue} & \textbf{Params} & \textbf{INT8 (KB)} & \textbf{GMACs} & \textbf{GPU (ms)} & \textbf{CPU 4T} & \textbf{Acc} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{ECE} \\
 \midrule
-MViTv2-S~\citep{li2022mvitv2} & CVPR'22 & 34,230,913 & 33,428.6 & 49.499 & 48.72 & 1,552.3 & 0.7621 & 0.8284$^{***}$ & 0.8189 & 0.0735 \\
-VideoSwin-T~\citep{liu2022videoswin} & CVPR'22 & 27,851,239 & 27,198.5 & 23.815 & 41.02 & 1,355.0 & 0.7687 & 0.8349$^{***}$ & 0.8116 & 0.1338 \\
-VideoMamba-Micro~\citep{li2024videomamba} & ECCV'24 & 1,545,921 & 1,509.7 & 0.973 & 8.56 & 38.0 & 0.8084 & 0.8912$^{***}$ & 0.8932 & 0.0531 \\
-UR-DMU-Lite~\citep{zhou2023urdmu} & AAAI'23 & 172,177 & 168.1 & 0.281 & 0.76 & \textbf{24.2} & 0.8392 & 0.9133$^{***}$ & 0.9200 & \textbf{0.0220} \\
-S3D$^\dagger$~\citep{xie2018rethinking} & ECCV'18 & 7,911,073 & 7,725.7 & 17.978 & --- & 623.0 & 0.8546 & 0.9166$^{***}$ & 0.9329 & 0.0530 \\
-MGFN-Lite~\citep{chen2023mgfn} & AAAI'23 & 144,147 & 140.8 & 0.280 & \textbf{0.73} & 26.8 & 0.8150 & 0.9238$^{***}$ & 0.9292 & 0.0332 \\
-R(2+1)D-18~\citep{tran2018closer} & CVPR'18 & 31,300,638 & 30,567.0 & 162.076 & 49.76 & 2,351.4 & 0.8943 & 0.9414 & 0.9547 & 0.0547 \\
-MoViNet-A0~\citep{kondratyuk2021movinets} & CVPR'21 & 1,619,235 & 1,581.3 & 1.019 & 3.85 & 125.0 & 0.8700 & 0.9454 & 0.9538 & 0.0268 \\
+MViTv2-S~\citep{li2022mvitv2} & Scratch / CVPR'22 & 34,230,913 & 33,428.6 & 49.499 & 48.72 & 1,552.3 & 0.7621 & 0.8284$^{***}$ & 0.8189 & 0.0735 \\
+VideoSwin-T~\citep{liu2022videoswin} & Scratch / CVPR'22 & 27,851,239 & 27,198.5 & 23.815 & 41.02 & 1,355.0 & 0.7687 & 0.8349$^{***}$ & 0.8116 & 0.1338 \\
+VideoMamba-Micro~\citep{li2024videomamba} & Scratch / ECCV'24 & 1,545,921 & 1,509.7 & 0.973 & 8.56 & 38.0 & 0.8084 & 0.8912$^{***}$ & 0.8932 & 0.0531 \\
+UR-DMU-Lite~\citep{zhou2023urdmu} & Scratch / AAAI'23 & 172,177 & 168.1 & 0.281 & 0.76 & \textbf{24.2} & 0.8392 & 0.9133$^{***}$ & 0.9200 & \textbf{0.0220} \\
+S3D$^\dagger$~\citep{xie2018rethinking} & Scratch / ECCV'18 & 7,911,073 & 7,725.7 & 17.978 & --- & 623.0 & 0.8546 & 0.9166$^{***}$ & 0.9329 & 0.0530 \\
+MGFN-Lite~\citep{chen2023mgfn} & Scratch / AAAI'23 & 144,147 & 140.8 & 0.280 & \textbf{0.73} & 26.8 & 0.8150 & 0.9238$^{***}$ & 0.9292 & 0.0332 \\
+R(2+1)D-18~\citep{tran2018closer} & Scratch / CVPR'18 & 31,300,638 & 30,567.0 & 162.076 & 49.76 & 2,351.4 & 0.8943 & 0.9414 & 0.9547 & 0.0547 \\
+MoViNet-A0~\citep{kondratyuk2021movinets} & Scratch / CVPR'21 & 1,619,235 & 1,581.3 & 1.019 & 3.85 & 125.0 & 0.8700 & 0.9454 & 0.9538 & 0.0268 \\
 \midrule
-\textbf{Nano3D-Edge-v3 (Ours)} & --- & \textbf{20,788} & \textbf{20.3} & \textbf{0.081} & 2.12 & 35.8 & 0.8855 & \textbf{0.9549} & 0.9650 & 0.0333 \\
-\textbf{Nano3D-v1 (Ours)} & --- & 484,017 & 472.7 & 2.926 & 2.94 & 115.2 & 0.8987 & 0.9522 & 0.9588 & 0.0400 \\
-\textbf{Nano3D-v4-Stable (Ours)} & --- & 499,580 & 487.9 & 2.926 & --- & 156.7 & 0.8921 & 0.9501 & 0.9598 & 0.0535 \\
-\textbf{Nano3D-v3-Full (Ours)} & --- & 499,532 & 487.8 & 3.066 & 5.26 & 159.0 & \textbf{0.9185} & 0.9548 & \textbf{0.9659} & 0.0304 \\
+S3D-Pretrained$^{\dagger\ddagger}$~\citep{xie2018rethinking} & K400-FT / ECCV'18 & 7,911,073 & 7,725.7 & 17.978 & 94.53 & 623.0 & 0.8767 & \textbf{0.9663} & \textbf{0.9715} & 0.0320 \\
+\midrule
+\textbf{Nano3D-Edge-v3 (Ours)} & Scratch & \textbf{20,788} & \textbf{20.3} & \textbf{0.081} & 2.12 & 35.8 & 0.8855 & 0.9549 & 0.9650 & 0.0333 \\
+\textbf{Nano3D-Edge-v3-KD (Ours)} & K400 Teacher KD & \textbf{20,788} & \textbf{20.3} & \textbf{0.081} & 2.12 & 35.8 & 0.8921 & 0.9556 & 0.9633 & 0.0532 \\
+\textbf{Nano3D-v1 (Ours)} & Scratch & 484,017 & 472.7 & 2.926 & 2.94 & 115.2 & 0.8987 & 0.9522 & 0.9588 & 0.0400 \\
+\textbf{Nano3D-v4-Stable (Ours)} & Scratch & 499,580 & 487.9 & 2.926 & --- & 156.7 & 0.8921 & 0.9501 & 0.9598 & 0.0535 \\
+\textbf{Nano3D-v4-Stable-KD (Ours)} & K400 Teacher KD & 499,580 & 487.9 & 2.926 & --- & 156.7 & 0.8943 & 0.9523 & 0.9610 & 0.0385 \\
+\textbf{Nano3D-v3-Full (Ours)} & Scratch & 499,532 & 487.8 & 3.066 & 5.26 & 159.0 & \textbf{0.9185} & 0.9548 & 0.9659 & 0.0304 \\
 \bottomrule
 \multicolumn{11}{l}{\footnotesize $^{***}p{<}0.0001$ vs.\ Nano3D-v3-Full (2,000-resample paired bootstrap $\Delta$ROC-AUC). Full 13-model CPU/memory table in Table~\ref{tab:cpu_full} (Appendix~\ref{app:cpu}).}
 \end{tabular}}
@@ -192,15 +188,16 @@ MoViNet-A0~\citep{kondratyuk2021movinets} & CVPR'21 & 1,619,235 & 1,581.3 & 1.01
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=0.97\textwidth]{figures/fig1_pareto_frontier.pdf}
-    \caption{Parameter and compute Pareto frontiers on \textsc{VAD-Binary}. Flagship Nano3D variants display 5-seed $\text{mean} \pm \text{SD}$; A* baselines display Seed 42 (all 8/8 complete). Nano3D-Edge-v3 (20.8K params, 0.081 GMACs) anchors the ultra-low-resource frontier.}
+    \includegraphics[width=0.95\textwidth]{figures/fig1_pareto_frontier.pdf}
+    \caption{Parameter and compute Pareto frontiers on \textsc{VAD-Binary}. Flagship Nano3D variants show 5-seed $\text{mean} \pm \text{SD}$; from-scratch A* baselines show Seed 42 (all 8/8 complete). Nano3D-Edge-v3 (20.8K parameters, 0.081 GMACs) anchors the ultra-low-resource frontier.}
     \label{fig:pareto}
 \end{figure*}
 
-On CPU, Nano3D-Edge-v3 uses just 6.12~MB peak FP32 activation memory ($18\times$ less than R(2+1)D-18's 110.25~MB), 81.3~KB gzipped weights, and 35.8~ms per clip on 4 threads ($65.6\times$ faster than R(2+1)D-18, $37.8\times$ faster than VideoSwin-T, $17.4\times$ faster than S3D, and $3.5\times$ faster than MoViNet-A0). MGFN-Lite (26.8~ms) and UR-DMU-Lite (24.2~ms) achieve slightly lower CPU latency due to fewer grouped 3D operations in PyTorch's CPU backend despite $3.5\times$ more MACs.
+\paragraph{Kinetics-400 Pretraining and Online Knowledge Distillation.}
+Fine-tuning Kinetics-400 pretrained S3D (7.91M, FP32, peaking at epoch 6) lifts S3D by $+0.0497$ ROC-AUC ($0.9166 \to 0.9663$, PR-AUC $0.9715$, Acc $0.8767$, ECE $0.0320$), confirming the value of large-scale pretraining. Remarkably, distilling S3D-Pretrained online into \textbf{20,788-parameter Nano3D-Edge-v3-KD} ($381\times$ fewer parameters, $222\times$ fewer MACs, $0$ teacher cost at test time) yields a Seed-42 model (\textbf{0.9556 ROC-AUC, 0.8921 Acc}) that is \textbf{statistically indistinguishable from S3D-Pretrained} ($\Delta\text{ROC}{=}-0.0108$, bootstrap $p{=}0.1970$; McNemar $33$w/$26$l, $p{=}0.4350$), and similarly for \textbf{Nano3D-v4-Stable-KD} ($0.9523$, $p{=}0.1260$; $33$w/$25$l, $p{=}0.3581$). Across three shared seeds (42, 123, 456), KD improves means modestly while sharply reducing cross-seed variance: Edge-v3-KD reaches ROC $0.9496{\pm}0.0053$ ($+0.0015$, $p{=}0.5107$; SD $-24\%$) and Acc $0.8862{\pm}0.0055$ (SD $-45\%$); v4-Stable-KD reaches ROC $0.9534{\pm}0.0025$ ($+0.0033$, $p{=}0.2531$; SD $-58\%$), PR $0.9626{\pm}0.0021$ (SD $-52\%$), Acc $0.8994{\pm}0.0046$ ($+0.0044$, $p{=}0.0742$), and UCF-Crime ROC $0.7902$ (matching S3D-Pretrained's $0.7911$). On CPU, Edge-v3 uses just 6.12~MB peak FP32 activation ($18\times$ less than R(2+1)D-18) and 35.8~ms on 4 threads ($65.6\times$ faster than R(2+1)D-18, $37.8\times$ faster than VideoSwin-T, $17.4\times$ faster than S3D, $3.5\times$ faster than MoViNet-A0).
 
 \subsection{Five-Seed Stability and Component Ablations}
-Table~\ref{tab:multiseed} and Figure~\ref{fig:ablation} report 5-seed results across six Nano3D variants (30 runs) plus key single-seed ablations.
+Table~\ref{tab:multiseed} and Figure~\ref{fig:ablation} report 5-seed stability across six Nano3D variants (30 runs) plus key single-seed ablations.
 
 \begin{table*}[t]
 \centering
@@ -235,10 +232,10 @@ Nano3D-Turbo-v2 & 1 & 233,394 & 0.9298 & 0.9427 & 0.8502 & 0.0279 & 0.6429 / 0.2
     \label{fig:ablation}
 \end{figure}
 
-Multi-seed evaluation yields four concrete lessons: (1) \textbf{Single-seed gains can mislead:} dense TDMG jumped $+0.0130$ ROC-AUC on Seed 42 ($p{=}0.020$), yet averaged $-0.0017$ ($p{=}0.666$) across 5 seeds with nearly $3\times$ higher SD ($0.0073$ vs.\ $0.0025$). (2) \textbf{Stabilized motion gating works:} zero-initializing LiteTDMG with LayerNorm and width-48 head in \textbf{Nano3D-v4-Stable} cuts ROC-AUC SD by $30\%$ vs.\ v2-TDMG and $36\%$ vs.\ v3-Full while achieving the highest 5-seed PR-AUC ($0.9633 \pm 0.0040$, paired $p{=}0.0108$ vs.\ v1). (3) \textbf{Extreme compression preserves ranking:} 20.8K-param Edge-v3 is statistically indistinguishable from 484K-param v1 on 5-seed ROC-AUC ($p{=}0.110$) and PR-AUC ($p{=}0.597$). (4) \textbf{Negative ablations:} dilated MRTM hurt UCF-Crime by $-0.0857$ ROC-AUC ($+85.3\%$ train time vs.\ Nano3D-v1), and aggressive stride-$(2,2,2)$ stem downsampling in Turbo-v2 degraded UCF-Crime by $-0.1744$.
+Four findings emerge: (1) \textbf{Single-seed gains mislead:} dense TDMG gained $+0.0130$ ROC-AUC on Seed 42 ($p{=}0.020$) yet averaged $-0.0017$ ($p{=}0.666$) across 5 seeds with nearly $3\times$ higher SD ($0.0073$ vs.\ $0.0025$). (2) \textbf{Zero-init LiteTDMG stabilizes training:} Nano3D-v4-Stable cuts ROC-AUC SD by $30\%$ vs.\ v2-TDMG and $36\%$ vs.\ v3-Full while attaining the top 5-seed PR-AUC ($0.9633{\pm}0.0040$, paired $p{=}0.0108$ vs.\ v1). (3) \textbf{Compression preserves ranking:} 20.8K-param Edge-v3 is statistically indistinguishable from 484K v1 on 5-seed ROC-AUC ($p{=}0.110$) and PR-AUC ($p{=}0.597$). (4) \textbf{Negative ablations:} dilated MRTM hurt UCF-Crime by $-0.0857$ ROC-AUC ($+85.3\%$ train time vs.\ v1), and stride-$(2,2,2)$ stem downsampling in Turbo-v2 degraded UCF-Crime by $-0.1744$.
 
 \subsection{Five-Dataset Cross-Domain and Zero-Shot Generalization}\label{sec:crossdomain}
-Table~\ref{tab:cross_domain} and Figure~\ref{fig:cross_domain} report 3-seed evaluations across all five standalone stratified datasets (75 runs total) comparing four Nano3D variants against the strongest A* baseline, MoViNet-A0 (1.62M parameters).
+Table~\ref{tab:cross_domain} and Figure~\ref{fig:cross_domain} evaluate 3-seed generalization across all five standalone stratified datasets (75 runs) against the strongest from-scratch A* baseline, MoViNet-A0 (1.62M). \textbf{Nano3D-v2-TDMG} ranks \textbf{\#1 overall} in macro-mean ROC-AUC ($0.8997$ vs.\ $0.8872$) and PR-AUC ($0.8629$ vs.\ $0.8548$). Nano3D gains strongly on UCF-Crime ($+0.0776$, v1), RWF-2000 ($+0.0465$, v3-Full), and UBI-Fights ($+0.0429$, v2-TDMG; Edge-v3 reaches $0.9562$), while MoViNet-A0 leads small close-range SCVD ($0.9778$) and movie-sourced XD-Violence ($0.8298$). Edge-v3 achieves the best macro ECE ($0.0659$) and matches $78\times$-larger MoViNet-A0 across 15 paired runs ($p{=}0.465$). Zero-shot, Nano3D beats MoViNet-A0 on \textbf{six of eight} transfer pairs (Table~\ref{tab:zeroshot_full}, Appendix~\ref{app:zeroshot}).
 
 \begin{table*}[t]
 \centering
@@ -263,15 +260,13 @@ Nano3D-v3-Full & 500K & 0.8803$\pm$0.034 & 0.9200$\pm$0.023 & \textbf{0.9017$\pm
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=0.96\textwidth]{figures/fig4_cross_domain.pdf}
-    \caption{Cross-domain generalization across all five standalone surveillance datasets (3 seeds each, 75 runs). (a) In-domain ROC-AUC ($\text{mean} \pm \text{SD}$). (b) Zero-shot cross-dataset transfer ROC-AUC for Nano3D-v2-TDMG (diagonal shows in-domain mean).}
+    \includegraphics[width=0.95\textwidth]{figures/fig4_cross_domain.pdf}
+    \caption{Cross-domain generalization across all five standalone surveillance datasets (3 seeds each, 75 runs). (a) In-domain ROC-AUC ($\text{mean} \pm \text{SD}$). (b) Zero-shot transfer ROC-AUC for Nano3D-v2-TDMG (diagonal shows in-domain mean).}
     \label{fig:cross_domain}
 \end{figure*}
 
-\textbf{Nano3D-v2-TDMG} ranks \textbf{\#1 overall} in 5-dataset macro-mean ROC-AUC ($0.8997$ vs.\ $0.8872$, $+0.0125$) and PR-AUC ($0.8629$ vs.\ $0.8548$). Nano3D delivers large gains on \textbf{UCF-Crime} ($+0.0776$ ROC-AUC, v1 vs.\ MoViNet-A0), \textbf{RWF-2000} ($+0.0465$, v3-Full), and \textbf{UBI-Fights} ($+0.0429$, v2-TDMG; 20.8K Edge-v3 reaches $0.9562$), while MoViNet-A0 leads on small close-range \textbf{SCVD} ($0.9778$ vs.\ $0.9350$) and audio-visual/movie-sourced \textbf{XD-Violence} ($0.8298$ vs.\ $0.7976$). Crucially, 20.8K-param Edge-v3 achieves the best macro ECE ($0.0659$) and is statistically indistinguishable from 78$\times$ larger MoViNet-A0 across 15 paired runs ($p{=}0.465$). Under zero-shot transfer (no fine-tuning), Nano3D beats MoViNet-A0 on \textbf{six of eight} transfer pairs (Table~\ref{tab:zeroshot_full}), notably RWF-2000$\to$SCVD ($0.826$ vs.\ $0.738$), XD$\to$UCF ($0.512$ vs.\ $0.438$), and UCF$\to$XD ($0.644$ vs.\ $0.588$), while Edge-v3 leads RWF-2000$\to$UBI-Fights ($0.865$ vs.\ $0.849$).
-
-\subsection{Post-Training Quantization and XAI Faithfulness}
-Table~\ref{tab:ptq_xai} and Figure~\ref{fig:xai_ptq} evaluate deployment quantization (symmetric per-channel INT8 weights and per-tensor INT8 activations) and quantitative temporal Deletion/Insertion faithfulness across all $N{=}454$ test clips.
+\subsection{PTQ, Real ONNX Runtime INT8 Profiling, and XAI Faithfulness}
+Table~\ref{tab:ptq_xai} and Figure~\ref{fig:xai_ptq} report simulated deployment PTQ and quantitative temporal Deletion/Insertion faithfulness across all $N{=}454$ test clips. Nano3D-v4-Stable retains $99.9\%$ FP32 ROC-AUC ($0.9501 \to 0.9490$, Acc $89.21\% \to 89.43\%$, ECE $0.0535 \to 0.0423$) under symmetric INT8 W8A8 (487.9~KB). Edge-v3 loses only \textbf{$0.0001$ ROC-AUC} ($0.9620 \to 0.9619$) under 20.3~KB INT8 weight-only PTQ and retains $0.9463$ under W8A8 (ECE $0.0212$). For temporal XAI, \textbf{ATP-v2 requires 0.0~ms extra latency} yet achieves the best Deletion ROC-AUC on both models ($0.8801$ / $0.8968$) and best Insertion ROC-AUC on Edge-v3 ($0.9210$ vs.\ Grad-CAM $0.8827$ and Random $0.8907$, reaching $0.915$ at just 2 frames). Replacing frames with clip mean produces out-of-distribution static inputs that inflate $k{=}0$ raw confidence ($0.93$--$0.95$), motivating OOD-free ROC-AUC curves. Attention entropy diagnostics appear in Figure~\ref{fig:atp} (Appendix~\ref{app:atp}).
 
 \begin{table*}[t]
 \centering
@@ -302,44 +297,45 @@ Edge-v3 & INT8 (W8A8) & 20.3 & 0.9463 & 0.9538 & \textbf{0.0212} & Edge-v3 / Gra
 \begin{figure*}[t]
     \centering
     \includegraphics[width=0.88\textwidth]{figures/fig5_xai_ptq.pdf}
-    \caption{(a) Temporal insertion ROC-AUC curves on Edge-v3 ($N{=}454$). Intrinsic ATP-v2 reaches $0.915$ with only 2 of 16 frames inserted at 0~ms extra cost. (b) PTQ ROC-AUC retention from FP32 to 4$\times$-smaller INT8.}
+    \caption{(a) Temporal insertion ROC-AUC curves on Edge-v3 ($N{=}454$). Intrinsic ATP-v2 reaches $0.915$ with only 2 of 16 frames inserted at 0~ms extra cost. (b) PTQ ROC-AUC retention from FP32 to $4\times$-smaller INT8.}
     \label{fig:xai_ptq}
 \end{figure*}
 
-Nano3D-v4-Stable retains $99.9\%$ of its FP32 ROC-AUC ($0.9501 \to 0.9490$, Accuracy rising $89.21\% \to 89.43\%$, ECE improving $0.0535 \to 0.0423$) under full symmetric INT8 W8A8 quantization (487.9~KB). Nano3D-Edge-v3 loses only \textbf{$0.0001$ ROC-AUC} ($0.9620 \to 0.9619$) under 20.3~KB INT8 weight-only quantization, and retains $0.9463$ under full INT8 W8A8 ($-0.0157$ drop, ECE dropping to $0.0212$). For temporal XAI faithfulness, \textbf{ATP-v2 requires 0.0~ms extra latency} yet achieves the best Deletion ROC-AUC on both models ($0.8801$ / $0.8968$) and the best Insertion ROC-AUC on Edge-v3 ($0.9210$ vs.\ Grad-CAM $0.8827$ and Random $0.8907$, reaching $0.915$ with just 2 inserted frames). We note transparently that replacing frames with the clip mean creates an out-of-distribution static input that inflates raw anomaly confidence at $k{=}0$ ($0.93$--$0.95$), motivating our use of ranking ROC-AUC curves over raw confidence. Intrinsic attention entropy diagnostics appear in Figure~\ref{fig:atp} (Appendix~\ref{app:atp}).
+\paragraph{Measured ONNX Runtime FP32 and INT8 CPU Latency.}
+Exporting nine architectures to ONNX Runtime 1.32.0 (Table~\ref{tab:onnx_full}, Appendix~\ref{app:cpu}) confirms exact numerical fidelity ($\max|\Delta| \le 8{\times}10^{-7}$). In FP32 on 4 CPU threads, \textbf{Nano3D-Edge-v3} runs in \textbf{32.96~ms} ($149.0$~KB), outpacing PyTorch CPU ($35.84$~ms), VideoMamba-Micro ($79.59$~ms), MoViNet-A0 ($238.96$~ms), and S3D ($637.33$~ms). Under real static QDQ INT8 quantization, sub-500K and baseline models shrink substantially: Nano3D-v1 $3.17\times$ ($1{,}903.7 \to 600.5$~KB), v4-Stable $2.37\times$ ($2{,}037.4 \to 858.9$~KB), MoViNet-A0 $3.35\times$, and S3D $3.87\times$ (1-thread latency $1{,}579.4 \to 985.7$~ms, $1.60\times$ speedup). Crucially, unfused QDQ \emph{expands} tiny Edge-v3 ($149.0 \to 281.9$~KB, $33.0 \to 348.1$~ms) and MGFN/UR-DMU-Lite ($28.3/27.0 \to 97.3/101.9$~ms) because per-layer \texttt{Q}/\texttt{DQ} metadata and cast ops dominate when raw INT8 weights are only 20--170~KB without fused \texttt{QLinearConv3D} kernels. True microcontroller speedups therefore require fused flat-buffer runtimes (e.g., TFLite Micro / CMSIS-NN).
 
 % =========================================================================
 \section{Discussion, Limitations, and Conclusion}\label{sec:conclusion}
 % =========================================================================
 
-\paragraph{Domain Complementarity and Limitations.}
-Nano3D excels on long-range real-world CCTV streams (UCF-Crime $+0.078$, RWF-2000 $+0.047$, UBI-Fights $+0.043$ over MoViNet-A0), while larger motion/texture capacities aid close-range weaponized SCVD and diverse movie-sourced XD-Violence. Three limitations remain: (1) all baselines were trained from scratch on $3{,}627$ clips for a controlled capacity-efficiency comparison; Video Transformers (VideoSwin-T, MViTv2-S) would improve markedly with Kinetics-400 pretraining, so our benchmark reflects the low-data, zero-pretraining regime rather than universal ranking; (2) three source subsets inside \textsc{VAD-Binary}'s test split are single-class, which we addressed through standalone five-dataset experiments; (3) physical microcontroller/NPU latency measurements (beyond x86 CPU and T4 GPU profiling) remain future work.
+\paragraph{Limitations.}
+Three limitations remain: (1) while we now benchmark Kinetics-400 pretrained S3D and online KD alongside all eight from-scratch baselines, pretrained R(2+1)D-18, VideoSwin-T, and MViTv2-S exceeded 14.56~GiB Tesla T4 VRAM at batch size 16; evaluating them with gradient accumulation and scaling to untrimmed frame-level benchmarks remain future work; (2) three source subsets inside \textsc{VAD-Binary}'s test split are single-class, addressed via standalone five-dataset 3-seed evaluations; (3) physical microcontroller/NPU latency measurements beyond x86 PyTorch/ONNX Runtime and T4 GPU profiling remain future work.
 
 \paragraph{Conclusion.}
-We introduced the Nano3D family of factorized spatiotemporal networks for edge surveillance VAD. Through 120+ controlled GPU runs covering 5-seed stability, eight top-venue baselines, five standalone datasets, zero-shot transfer, INT8 PTQ, and quantitative XAI faithfulness, we show that sub-500K and even 20.8K-parameter (20.3~KB INT8) models rival or surpass architectures up to $1{,}647\times$ larger while providing calibrated, zero-overhead temporal explanations.
+We introduced the Nano3D family of factorized spatiotemporal networks for edge surveillance VAD, supported by zero-initialized LiteTDMG gradient stability analysis, real ONNX Runtime INT8 profiling, and over 130 controlled GPU runs spanning from-scratch, Kinetics-400 pretrained, online KD, 5-seed ablation, and 5-dataset cross-domain regimes. Sub-500K and even 20.8K-parameter (20.3~KB flat INT8) models rival or surpass architectures up to $1{,}647\times$ larger from scratch and match $381\times$-larger pretrained S3D under KD, while delivering calibrated, zero-overhead temporal explanations.
 
 \clearpage
 % =========================================================================
-% Unnumbered Mandatory Statements, References, and Appendices (Page 9+)
+% Unnumbered Mandatory Statements & References (Page 9+)
 % =========================================================================
 
 \section*{Impact Statement}
 This paper advances ultra-lightweight video anomaly detection for safety monitoring on edge hardware. Lower computational requirements improve accessibility for low-power public-safety systems and enhance privacy by enabling on-device inference without transmitting raw video feeds. However, automated surveillance carries dual-use risks, including over-monitoring, performance disparities across lighting and camera environments, and false-positive alerts. Responsible deployment requires human-in-the-loop verification, transparent data-retention policies, and site-specific calibration auditing before operational use.
 
 \section*{AI Disclosure Statement}
-In accordance with conference policy, generative AI coding and writing assistants were used during this research to assist with experiment orchestration scripts, statistical audit code verification, bibliography verification against primary publisher/arXiv records, and prose editing. All experimental outputs, model architectures, quantitative results, figures, and citations were produced by executed code or verified against primary records; the authors take full responsibility for the final manuscript.
+In accordance with ICML 2027 policy, generative AI tools were used substantively during this research to assist with experiment orchestration scripts, statistical audit code, ONNX Runtime benchmarking scripts, bibliography verification against primary publisher/arXiv records, and manuscript drafting/editing. All experimental outputs, model architectures, quantitative results, figures, and citations were produced by executed code or verified against primary records; the authors take full responsibility for the final manuscript.
 
 \bibliography{references_icml2027}
-\bibliographystyle{icml2026}
+\bibliographystyle{icml2027}
 
 \appendix
 
-\section{Full 13-Model CPU and Edge Memory Profiling}\label{app:cpu}
-Table~\ref{tab:cpu_full} reports exact theoretical footprints, serialized state-dict disk sizes (raw and gzip level 6), MACs/FLOPs at $(1, 3, 16, 224, 224)$, peak single-tensor FP32 activation memory, and single-clip ($B{=}1$) CPU inference latency measured locally on an Intel x86-64 processor (PyTorch 2.16.0+cpu, warmup 3, 10 timed iterations).
+\section{CPU, Edge Memory, and Real ONNX Runtime Profiles}\label{app:cpu}
+Table~\ref{tab:cpu_full} reports exact theoretical footprints, serialized state-dict sizes, MACs/FLOPs at $(1,3,16,224,224)$, peak FP32 activation memory, and PyTorch x86-64 CPU latency ($B{=}1$, warmup 3, 10 timed runs). Table~\ref{tab:onnx_full} reports measured ONNX Runtime 1.32.0 FP32 and INT8 latency and disk sizes.
 
 \begin{table*}[t]
 \centering
-\caption{Complete local x86-64 CPU and edge deployment profile across all 13 evaluated architectures ($B{=}1$, $16{\times}224{\times}224$).}
+\caption{Complete local x86-64 PyTorch CPU and edge deployment profile across all 13 evaluated architectures ($B{=}1$, $16{\times}224{\times}224$).}
 \label{tab:cpu_full}
 \small
 \setlength{\tabcolsep}{4.0pt}
@@ -366,8 +362,60 @@ MViTv2-S & 34,230,913 & 130.581 & 33,428.63 & 123,522.98 & 49.499 & 55.13 & 2,60
 \end{tabular}}
 \end{table*}
 
+\begin{table*}[t]
+\centering
+\caption{Measured ONNX Runtime 1.32.0 FP32 and INT8 CPU benchmark ($B{=}1$, $16{\times}224{\times}224$, opset 17). Static QDQ W8A8 used for 8 models; dynamic QUInt8 used for VideoMamba-Micro (unrolled SSM scan).}
+\label{tab:onnx_full}
+\small
+\setlength{\tabcolsep}{3.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l l r r r c r r r r}
+\toprule
+\textbf{Model} & \textbf{Scheme} & \textbf{FP32 (KB)} & \textbf{INT8 (KB)} & \textbf{Ratio} & \textbf{Max $|\Delta|$} & \textbf{FP32 1T} & \textbf{FP32 4T} & \textbf{INT8 1T} & \textbf{INT8 4T} \\
+\midrule
+Nano3D-Edge-v3 & Static QDQ & \textbf{148.98} & 281.88 & 0.53$\times$ & $0.0{\times}10^{0}$ & \textbf{67.45} & 32.96 & 339.93 & 348.07 \\
+Nano3D-v1 & Static QDQ & 1,903.65 & 600.51 & 3.17$\times$ & $0.0{\times}10^{0}$ & 444.55 & 172.85 & 453.20 & 224.90 \\
+Nano3D-v4-Stable & Static QDQ & 2,037.42 & 858.89 & 2.37$\times$ & $1.0{\times}10^{-7}$ & 561.91 & 228.64 & 566.06 & 337.34 \\
+Nano3D-v3-Full & Static QDQ & 2,072.00 & 944.22 & 2.19$\times$ & $1.0{\times}10^{-7}$ & 637.31 & 259.79 & 609.10 & 348.45 \\
+\midrule
+MGFN-Lite & Static QDQ & 574.14 & \textbf{212.64} & 2.70$\times$ & $8.0{\times}10^{-7}$ & 76.77 & 28.28 & 123.57 & \textbf{97.32} \\
+UR-DMU-Lite & Static QDQ & 708.60 & 214.69 & 3.30$\times$ & $1.0{\times}10^{-7}$ & 78.12 & \textbf{26.97} & \textbf{119.47} & 101.86 \\
+MoViNet-A0 & Static QDQ & 6,328.35 & 1,889.11 & 3.35$\times$ & $0.0{\times}10^{0}$ & 598.59 & 238.96 & 485.80 & 244.55 \\
+VideoMamba-Micro & Dyn. QUInt8 & 6,664.65 & 2,516.25 & 2.65$\times$ & $0.0{\times}10^{0}$ & 197.65 & 79.59 & 136.53 & 107.48 \\
+S3D & Static QDQ & 30,889.02 & 7,982.11 & \textbf{3.87$\times$} & $0.0{\times}10^{0}$ & 1,579.35 & 637.33 & 985.68 & 652.63 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\section{Proposition 1 Empirical Verification}\label{app:prop1}
+Table~\ref{tab:prop1} reports the 20-seed step-0 gradient-identity verification supporting Proposition 1 (Section~\ref{sec:method}). Part A shares identical weights and \textsc{DropPath} RNG draws per seed ($B{=}2$); Part B compares full architectural variants ($B{=}4$, 20 seeds).
+
+\begin{table*}[t]
+\centering
+\caption{Twenty-seed step-0 gradient verification for zero-initialized LiteTDMG. $\gamma_0{=}0.0$ preserves exact identity ($\cos{=}1.000000$, zero perturbation) while retaining the strongest initial $\|\nabla\gamma\|_2$.}
+\label{tab:prop1}
+\small
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l l r c c c c c}
+\toprule
+\textbf{Experiment} & \textbf{Configuration} & \textbf{Seeds} & \textbf{BB Grad Mean$\pm$Std} & \textbf{BB CV} & \textbf{CosSim Mean (Min)} & \textbf{Rel.\ Perturb.} & \textbf{$\|\nabla\gamma\|_2$ Mean} \\
+\midrule
+Part A (matched) & TDMG bypassed (ref.) & 20 & $0.445253\pm0.092610$ & 0.2080 & 1.000000 (1.000000) & 0.000000 & 0.000000 \\
+Part A (matched) & \textbf{LiteTDMG $\gamma_0{=}0.0$} & 20 & $0.445253\pm0.092610$ & 0.2080 & \textbf{1.000000 (1.000000)} & \textbf{0.000000} & \textbf{0.046362} \\
+Part A (matched) & LiteTDMG $\gamma_0{=}0.1$ & 20 & $0.433788\pm0.090194$ & 0.2079 & 0.999053 (0.998879) & 0.050281 & 0.044304 \\
+Part A (matched) & LiteTDMG $\gamma_0{=}0.5$ & 20 & $0.401361\pm0.083437$ & 0.2079 & 0.977858 (0.973853) & 0.223520 & 0.037596 \\
+\midrule
+Part B (full, $B{=}4$) & Nano3D-v1 (Anchor) & 20 & $0.043477\pm0.004056$ & 0.0933 & --- & --- & 0.000000 \\
+Part B (full, $B{=}4$) & Nano3D-v2 (TDMG) & 20 & $0.044879\pm0.004140$ & 0.0922 & --- & --- & 0.003949 \\
+Part B (full, $B{=}4$) & Nano3D-v3-LiteTDMG & 20 & $0.043853\pm0.003806$ & 0.0868 & --- & --- & 0.003992 \\
+Part B (full, $B{=}4$) & \textbf{Nano3D-v4-Stable} & 20 & $0.357430\pm0.047833$ & 0.1338 & --- & --- & \textbf{0.034812} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
 \section{Full Zero-Shot Cross-Dataset Transfer Matrix}\label{app:zeroshot}
-Table~\ref{tab:zeroshot_full} lists the complete 3-seed mean zero-shot ROC-AUC transfer scores across all eight source-to-target pairs without any target-domain fine-tuning. Nano3D outperforms MoViNet-A0 on six of eight pairs.
+Table~\ref{tab:zeroshot_full} lists the complete 3-seed mean zero-shot ROC-AUC transfer scores across all eight source-to-target pairs without target-domain fine-tuning. Nano3D beats MoViNet-A0 on six of eight pairs.
 
 \begin{table*}[t]
 \centering
@@ -391,7 +439,7 @@ XD-Violence & UCF-Crime & 0.4381 & 0.4483 & 0.4431 & 0.5044 & \textbf{0.5124} \\
 \end{table*}
 
 \section{Intrinsic ATP-v2 Temporal Attention Diagnostics}\label{app:atp}
-Figure~\ref{fig:atp} shows that learned ATP-v2 residual gating weights $\lambda_k$ rise consistently above their $0.250$ initialization across every stage of both Nano3D-v3-Full and Nano3D-Edge-v3 (reaching $0.462$ at Stage 4 of Edge-v3), while attention entropy separates Anomaly from Normal clips positively at every stage (up to $+0.468$ nats in v3-Full Stage 2 and $+0.364$ nats in Edge-v3 Stage 2).
+Figure~\ref{fig:atp} shows that learned ATP-v2 residual gating weights $\lambda_k$ rise above $0.250$ across every stage of both v3-Full and Edge-v3 (reaching $0.462$ at Stage 4 of Edge-v3), while attention entropy separates Anomaly from Normal clips positively at every stage (up to $+0.468$ nats in v3-Full Stage 2 and $+0.364$ nats in Edge-v3 Stage 2).
 
 \begin{figure}[h]
     \centering
@@ -401,26 +449,28 @@ Figure~\ref{fig:atp} shows that learned ATP-v2 residual gating weights $\lambda_
 \end{figure}
 
 \section{Complete Paired Significance Tests}\label{app:extra}
-Table~\ref{tab:paired_astar} provides exact paired bootstrap $\Delta$ROC-AUC and exact paired McNemar statistics comparing all eight A* baselines against both Nano3D-Edge-v3 (20.8K params) and Nano3D-v3-Full (499.5K params) on \textsc{VAD-Binary} ($N{=}454$, Seed 42).
+Table~\ref{tab:paired_astar} provides exact paired bootstrap $\Delta$ROC-AUC and exact paired McNemar statistics comparing all eight from-scratch A* baselines and Kinetics-400 pretrained S3D against Nano3D on \textsc{VAD-Binary} ($N{=}454$, Seed 42).
 
 \begin{table*}[t]
 \centering
-\caption{Paired significance tests vs.\ Nano3D-Edge-v3 (20.8K) and Nano3D-v3-Full (499.5K) on \textsc{VAD-Binary} ($N{=}454$, Seed 42). Positive $\Delta$ROC and $w{>}l$ indicate Nano3D outperforms the baseline.}
+\caption{Paired significance tests on \textsc{VAD-Binary} ($N{=}454$, Seed 42). Positive $\Delta$ROC and $w{>}l$ indicate Nano3D outperforms the baseline. Bottom rows compare KD students against Kinetics-400 pretrained S3D.}
 \label{tab:paired_astar}
 \small
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{l l c c c c}
 \toprule
-\textbf{Baseline} & \textbf{Venue} & \textbf{$\Delta$ROC vs.\ Edge-v3} & \textbf{McNemar vs.\ Edge-v3} & \textbf{$\Delta$ROC vs.\ v3-Full} & \textbf{McNemar vs.\ v3-Full} \\
+\textbf{Baseline} & \textbf{Regime / Venue} & \textbf{$\Delta$ROC vs.\ Edge-v3} & \textbf{McNemar vs.\ Edge-v3} & \textbf{$\Delta$ROC vs.\ v3-Full} & \textbf{McNemar vs.\ v3-Full} \\
 \midrule
-MViTv2-S & CVPR'22 & $+0.1264$ ($p{<}0.0001$) & 76w/20l ($p{<}0.0001$) & $+0.1261$ ($p{<}0.0001$) & 88w/17l ($p{<}0.0001$) \\
-VideoSwin-T & CVPR'22 & $+0.1202$ ($p{<}0.0001$) & 75w/22l ($p{<}0.0001$) & $+0.1200$ ($p{<}0.0001$) & 82w/14l ($p{<}0.0001$) \\
-VideoMamba-Micro & ECCV'24 & $+0.0636$ ($p{<}0.0001$) & 58w/23l ($p{=}0.0001$) & $+0.0634$ ($p{<}0.0001$) & 64w/14l ($p{<}0.0001$) \\
-UR-DMU-Lite & AAAI'23 & $+0.0416$ ($p{<}0.0001$) & 39w/18l ($p{=}0.0075$) & $+0.0414$ ($p{<}0.0001$) & 47w/11l ($p{<}0.0001$) \\
-S3D (FP32) & ECCV'18 & $+0.0382$ ($p{<}0.0001$) & 40w/26l ($p{=}0.1089$) & $+0.0379$ ($p{<}0.0001$) & 43w/14l ($p{=}0.0002$) \\
-MGFN-Lite & AAAI'23 & $+0.0313$ ($p{<}0.0001$) & 49w/17l ($p{=}0.0001$) & $+0.0310$ ($p{<}0.0001$) & 62w/15l ($p{<}0.0001$) \\
-R(2+1)D-18 & CVPR'18 & $+0.0135$ ($p{=}0.0920$) & 19w/23l ($p{=}0.6440$) & $+0.0133$ ($p{=}0.1100$) & 20w/9l ($p{=}0.0614$) \\
-MoViNet-A0 & CVPR'21 & $+0.0097$ ($p{=}0.2500$) & 34w/27l ($p{=}0.4426$) & $+0.0095$ ($p{=}0.2030$) & 34w/12l ($p{=}0.0016$) \\
+MViTv2-S & Scratch / CVPR'22 & $+0.1264$ ($p{<}0.0001$) & 76w/20l ($p{<}0.0001$) & $+0.1261$ ($p{<}0.0001$) & 88w/17l ($p{<}0.0001$) \\
+VideoSwin-T & Scratch / CVPR'22 & $+0.1202$ ($p{<}0.0001$) & 75w/22l ($p{<}0.0001$) & $+0.1200$ ($p{<}0.0001$) & 82w/14l ($p{<}0.0001$) \\
+VideoMamba-Micro & Scratch / ECCV'24 & $+0.0636$ ($p{<}0.0001$) & 58w/23l ($p{=}0.0001$) & $+0.0634$ ($p{<}0.0001$) & 64w/14l ($p{<}0.0001$) \\
+UR-DMU-Lite & Scratch / AAAI'23 & $+0.0416$ ($p{<}0.0001$) & 39w/18l ($p{=}0.0075$) & $+0.0414$ ($p{<}0.0001$) & 47w/11l ($p{<}0.0001$) \\
+S3D (FP32) & Scratch / ECCV'18 & $+0.0382$ ($p{<}0.0001$) & 40w/26l ($p{=}0.1089$) & $+0.0379$ ($p{<}0.0001$) & 43w/14l ($p{=}0.0002$) \\
+MGFN-Lite & Scratch / AAAI'23 & $+0.0313$ ($p{<}0.0001$) & 49w/17l ($p{=}0.0001$) & $+0.0310$ ($p{<}0.0001$) & 62w/15l ($p{<}0.0001$) \\
+R(2+1)D-18 & Scratch / CVPR'18 & $+0.0135$ ($p{=}0.0920$) & 19w/23l ($p{=}0.6440$) & $+0.0133$ ($p{=}0.1100$) & 20w/9l ($p{=}0.0614$) \\
+MoViNet-A0 & Scratch / CVPR'21 & $+0.0097$ ($p{=}0.2500$) & 34w/27l ($p{=}0.4426$) & $+0.0095$ ($p{=}0.2030$) & 34w/12l ($p{=}0.0016$) \\
+\midrule
+\textbf{vs.\ S3D-Pretrained} & \textbf{K400-FT / ECCV'18} & \multicolumn{2}{c}{\textbf{Edge-v3-KD:} $-0.0108$ ($p{=}0.1970$), 33w/26l ($p{=}0.4350$)} & \multicolumn{2}{c}{\textbf{v4-Stable-KD:} $-0.0140$ ($p{=}0.1260$), 33w/25l ($p{=}0.3581$)} \\
 \bottomrule
 \end{tabular}}
 \end{table*}

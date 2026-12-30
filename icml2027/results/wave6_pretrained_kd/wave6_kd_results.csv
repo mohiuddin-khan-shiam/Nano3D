@@ -1,0 +1,7 @@
+Stage,Teacher,Dataset,Model,Base,Seed,KD_Alpha,KD_Temp,Params,INT8_KB,Epochs,BestEpoch,TrainTime_s,AvgEp_s,Val_AUC,Test_N,Test_Acc,Test_BalAcc,Test_ROC_AUC,Test_PR_AUC,Test_Norm_F1,Test_Anom_F1,ECE
+KD,S3D_Pretrained,vad_binary,Nano3D_Edge_v3_KD,Nano3D_Edge_v3,42,0.5,2.0,20788,20.3,50,38,6430.76,128.62,0.9485,454,0.8921,0.8921,0.9556,0.9633,0.8909,0.8932,0.0532
+KD,S3D_Pretrained,vad_binary,Nano3D_Edge_v3_KD,Nano3D_Edge_v3,123,0.5,2.0,20788,20.3,50,35,6273.0,125.46,0.9474,454,0.8855,0.8855,0.9471,0.956,0.8824,0.8884,0.0437
+KD,S3D_Pretrained,vad_binary,Nano3D_Edge_v3_KD,Nano3D_Edge_v3,456,0.5,2.0,20788,20.3,50,37,6274.87,125.5,0.9508,454,0.8811,0.8811,0.946,0.953,0.8773,0.8846,0.0543
+KD,S3D_Pretrained,vad_binary,Nano3D_v4_Stable_KD,Nano3D_v4_Stable,42,0.5,2.0,499580,487.87,50,41,8124.2,162.48,0.9472,454,0.8943,0.8943,0.9523,0.961,0.8929,0.8957,0.0385
+KD,S3D_Pretrained,vad_binary,Nano3D_v4_Stable_KD,Nano3D_v4_Stable,123,0.5,2.0,499580,487.87,50,48,7967.86,159.36,0.9511,454,0.9031,0.9031,0.9516,0.9618,0.9027,0.9035,0.0454
+KD,S3D_Pretrained,vad_binary,Nano3D_v4_Stable_KD,Nano3D_v4_Stable,456,0.5,2.0,499580,487.87,50,39,7953.23,159.06,0.9556,454,0.9009,0.9009,0.9563,0.965,0.9036,0.898,0.0407

@@ -1,0 +1,9 @@
+{
+  "selection_criterion": "Val_AUC (strictly no test leakage)",
+  "teacher_run_name": "S3D_Pretrained",
+  "teacher_base_name": "S3D",
+  "teacher_amp": false,
+  "val_auc": 0.9626,
+  "test_roc_auc_reference_only": 0.9663,
+  "ckpt_path": "/tmp/w6_ckpts/best_S3D_Pretrained_s42.pt"
+}

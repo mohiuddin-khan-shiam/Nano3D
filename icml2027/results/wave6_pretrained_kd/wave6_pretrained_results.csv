@@ -1,0 +1,2 @@
+Stage,Dataset,Model,Base,Seed,AMP,LR,Norm_Mean,Norm_Std,Params,INT8_KB,Epochs,BestEpoch,TrainTime_s,AvgEp_s,GPU_Lat_bs4_ms,Val_AUC,Test_N,Test_Acc,Test_BalAcc,Test_ROC_AUC,Test_PR_AUC,Test_Norm_F1,Test_Anom_F1,ECE
+Pretrained_FT,vad_binary,S3D_Pretrained,S3D,42,False,0.0001,"(0.43216, 0.394666, 0.37645)","(0.22803, 0.22145, 0.216989)",7911073,7725.66,16,6,5070.49,316.91,94.53,0.9626,454,0.8767,0.8767,0.9663,0.9715,0.8679,0.8843,0.032

@@ -1,0 +1,47 @@
+=== WAVE 6 AUDIT: KINETICS-400 PRETRAINED A* BASELINES & ONLINE KD ===
+
+Selected Teacher (by Val_AUC only): S3D_Pretrained (Val_AUC=0.9626)
+
+--- STAGE 1: KINETICS-400 PRETRAINED FINE-TUNING (SEED 42, N=454) ---
+  S3D_Pretrained           | params= 7,911,073 | Val=0.9626 | Acc=0.8767 [0.843,0.904] | ROC=0.9663 [0.949,0.981] | PR=0.9715 | ECE=0.0320 | GPU4=94.53ms
+
+--- STAGE 1 VS. FROM-SCRATCH SAME ARCHITECTURE (SEED 42) ---
+  S3D           : scratch ROC=0.9166 -> K400-PT ROC=0.9663 (+0.0497) | Acc 0.8546->0.8767 | PR 0.9329->0.9715
+
+--- STAGE 2: 3-SEED ONLINE KD vs. MATCHED FROM-SCRATCH (SEEDS 42, 123, 456) ---
+
+  Nano3D_Edge_v3_KD (n=3 seeds: [42, 123, 456])
+    Test_ROC_AUC  : scratch=0.9481±0.0070 | KD=0.9496±0.0053 | d=+0.0015 (paired t p=0.5107)
+    Test_PR_AUC   : scratch=0.9589±0.0070 | KD=0.9574±0.0053 | d=-0.0015 (paired t p=0.5027)
+    Test_Acc      : scratch=0.8847±0.0100 | KD=0.8862±0.0055 | d=+0.0015 (paired t p=0.7983)
+    ECE           : scratch=0.0422±0.0146 | KD=0.0504±0.0058 | d=+0.0082 (paired t p=0.5599)
+
+  Nano3D_v4_Stable_KD (n=3 seeds: [42, 123, 456])
+    Test_ROC_AUC  : scratch=0.9501±0.0059 | KD=0.9534±0.0025 | d=+0.0033 (paired t p=0.2531)
+    Test_PR_AUC   : scratch=0.9615±0.0044 | KD=0.9626±0.0021 | d=+0.0011 (paired t p=0.5373)
+    Test_Acc      : scratch=0.8950±0.0034 | KD=0.8994±0.0046 | d=+0.0044 (paired t p=0.0742)
+    ECE           : scratch=0.0374±0.0168 | KD=0.0415±0.0035 | d=+0.0041 (paired t p=0.7296)
+
+--- TWO-CLASS PER-SOURCE BREAKDOWN (UCF N=101, XD N=153) ---
+
+[wave6_pretrained_per_source.csv]
+                       ROC_AUC  PR_AUC
+Model          Source                 
+S3D_Pretrained UCF      0.7911  0.4738
+               XD       0.8638  0.6635
+
+[wave6_kd_per_source.csv]
+                            ROC_AUC  PR_AUC
+Model               Source                 
+Nano3D_Edge_v3_KD   UCF      0.7325  0.3323
+                    XD       0.7699  0.2885
+Nano3D_v4_Stable_KD UCF      0.7902  0.4712
+                    XD       0.7837  0.3921
+
+--- PAIRED TESTS vs. KINETICS-400 PRETRAINED BASELINES (SEED 42) ---
+
+  Reference: Edge_v3_KD_s42 (ROC=0.9556, Acc=0.8921)
+    vs S3D_Pretrained          : dROC=-0.0108 (boot p=0.1970) | McN=33w/26l (p=0.4350)
+
+  Reference: v4_Stable_KD_s42 (ROC=0.9523, Acc=0.8943)
+    vs S3D_Pretrained          : dROC=-0.0140 (boot p=0.1260) | McN=33w/25l (p=0.3581)

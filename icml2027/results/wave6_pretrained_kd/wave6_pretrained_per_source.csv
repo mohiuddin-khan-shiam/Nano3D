@@ -1,0 +1,6 @@
+Model,Seed,Source,N,Acc,ROC_AUC,PR_AUC
+S3D_Pretrained,42,RWF2000,115,0.9565,,1.0
+S3D_Pretrained,42,SCVD,15,1.0,,1.0
+S3D_Pretrained,42,UBI,70,1.0,,1.0
+S3D_Pretrained,42,UCF,101,0.7129,0.7911,0.4738
+S3D_Pretrained,42,XD,153,0.8562,0.8638,0.6635
