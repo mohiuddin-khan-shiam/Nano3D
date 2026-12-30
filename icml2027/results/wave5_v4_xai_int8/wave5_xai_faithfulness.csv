@@ -1,0 +1,11 @@
+Model,Seed,Method,Extra_Overhead_ms_clip,Del_AUC_AnomConf_LowerBetter,Ins_AUC_AnomConf_HigherBetter,Del_AUC_ROC_LowerBetter,Ins_AUC_ROC_HigherBetter
+Nano3D_v4_Stable,42,ATP_v2_last,0.0,0.7712,0.7534,0.8879,0.87
+Nano3D_v4_Stable,42,ATP_v2_mean,0.0,0.7152,0.7227,0.8801,0.8668
+Nano3D_v4_Stable,42,Grad_Saliency,93.247,0.7796,0.7589,0.8933,0.8786
+Nano3D_v4_Stable,42,GradCAM_Temp,93.247,0.7537,0.7772,0.9003,0.8547
+Nano3D_v4_Stable,42,Random_5trial,0.0,0.6541,0.6592,0.8644,0.8395
+Nano3D_Edge_v3,42,ATP_v2_last,0.0,0.787,0.7706,0.9039,0.921
+Nano3D_Edge_v3,42,ATP_v2_mean,0.0,0.7689,0.7583,0.8968,0.9179
+Nano3D_Edge_v3,42,Grad_Saliency,19.801,0.7872,0.7492,0.9055,0.9094
+Nano3D_Edge_v3,42,GradCAM_Temp,19.801,0.7328,0.7956,0.9319,0.8827
+Nano3D_Edge_v3,42,Random_5trial,0.0,0.693,0.6909,0.9066,0.8907

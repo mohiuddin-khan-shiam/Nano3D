@@ -1,0 +1,51 @@
+=== PAIRED STATISTICAL AUDIT: WAVE 2 A* BASELINES vs NANO3D (VAD-BINARY, N=454, SEED=42) ===
+Notes: dROC > 0 and w > l mean the Nano3D reference outperforms the row model.
+S3D (ECCV'18) excluded from paired table: diverged with FP16 NaN during AMP training.
+
+--- MAIN ACCURACY / CALIBRATION / EFFICIENCY TABLE ---
+           Model          Venue   Params  INT8_KB    GMACs  GPU_Lat4_ms  CPU_4T_ms    Acc      Acc_CI95  ROC_AUC      ROC_CI95  PR_AUC    ECE
+  Nano3D_Edge_v3      Ours (v3)    20788    20.30   0.0809         2.12      35.84 0.8855 [0.853,0.912]   0.9549 [0.935,0.972]  0.9650 0.0333
+Nano3D_v4_Stable      Ours (v4)   499580   487.87      NaN          NaN     156.67 0.8921 [0.860,0.917]   0.9501 [0.930,0.968]  0.9598 0.0535
+  Nano3D_v3_Full      Ours (v3)   499532   487.82   3.0658         5.26     158.97 0.9185 [0.890,0.940]   0.9548 [0.934,0.973]  0.9659 0.0304
+  Nano3D_v2_TDMG      Ours (v2)   507873   495.97   3.0657         5.38     182.20 0.9273 [0.900,0.948]   0.9650 [0.948,0.980]  0.9729 0.0351
+Nano3D_v1_Anchor      Ours (v1)   484017   472.67   2.9255         2.94     115.24 0.8987 [0.867,0.923]   0.9522 [0.932,0.970]  0.9588 0.0400
+      MoViNet_A0        CVPR'21  1619235  1581.28   1.0190         3.85     124.96 0.8700 [0.836,0.898]   0.9454 [0.924,0.964]  0.9538 0.0268
+     R2Plus1D_18        CVPR'18 31300638 30567.03 162.0755        49.76    2351.41 0.8943 [0.863,0.919]   0.9414 [0.918,0.963]  0.9547 0.0547
+             S3D ECCV'18 (FP32)  7911073  7725.66      NaN          NaN     623.04 0.8546 [0.819,0.884]   0.9166 [0.891,0.942]  0.9329 0.0530
+   MGFN_Lite_E2E        AAAI'23   144147   140.77   0.2798         0.73      26.78 0.8150 [0.777,0.848]   0.9238 [0.899,0.946]  0.9292 0.0332
+ UR_DMU_Lite_E2E        AAAI'23   172177   168.14   0.2812         0.76      24.21 0.8392 [0.803,0.870]   0.9133 [0.888,0.937]  0.9200 0.0220
+VideoMamba_Micro        ECCV'24  1545921  1509.69   0.9732         8.56      38.04 0.8084 [0.770,0.842]   0.8912 [0.862,0.919]  0.8932 0.0531
+     VideoSwin_T        CVPR'22 27851239 27198.48  23.8147        41.02    1355.02 0.7687 [0.728,0.805]   0.8349 [0.797,0.870]  0.8116 0.1338
+        MViTv2_S        CVPR'22 34230913 33428.63  49.4992        48.72    1552.31 0.7621 [0.721,0.799]   0.8284 [0.789,0.866]  0.8189 0.0735
+
+--- PAIRED SIGNIFICANCE TESTS vs Nano3D_Edge_v3 (20.8K params) & Nano3D_v3_Full (499.5K params) ---
+           Model          Venue        dROC_EdgeV3         McN_EdgeV3        dROC_v3Full         McN_v3Full
+  Nano3D_Edge_v3      Ours (v3)                REF                REF -0.0002 (p=0.9720) 25w/10l (p=0.0167)
+Nano3D_v4_Stable      Ours (v4) +0.0049 (p=0.4350) 20w/23l (p=0.7608) +0.0047 (p=0.4710)  21w/9l (p=0.0428)
+  Nano3D_v3_Full      Ours (v3) +0.0002 (p=0.9720) 10w/25l (p=0.0167)                REF                REF
+  Nano3D_v2_TDMG      Ours (v2) -0.0102 (p=0.0880) 12w/31l (p=0.0054) -0.0104 (p=0.0630)  9w/13l (p=0.5235)
+Nano3D_v1_Anchor      Ours (v1) +0.0028 (p=0.6620) 16w/22l (p=0.4177) +0.0026 (p=0.6780) 19w/10l (p=0.1360)
+      MoViNet_A0        CVPR'21 +0.0097 (p=0.2500) 34w/27l (p=0.4426) +0.0095 (p=0.2030) 34w/12l (p=0.0016)
+     R2Plus1D_18        CVPR'18 +0.0135 (p=0.0920) 19w/23l (p=0.6440) +0.0133 (p=0.1100)  20w/9l (p=0.0614)
+             S3D ECCV'18 (FP32) +0.0382 (p=0.0000) 40w/26l (p=0.1089) +0.0379 (p=0.0000) 43w/14l (p=0.0002)
+   MGFN_Lite_E2E        AAAI'23 +0.0313 (p=0.0000) 49w/17l (p=0.0001) +0.0310 (p=0.0000) 62w/15l (p=0.0000)
+ UR_DMU_Lite_E2E        AAAI'23 +0.0416 (p=0.0000) 39w/18l (p=0.0075) +0.0414 (p=0.0000) 47w/11l (p=0.0000)
+VideoMamba_Micro        ECCV'24 +0.0636 (p=0.0000) 58w/23l (p=0.0001) +0.0634 (p=0.0000) 64w/14l (p=0.0000)
+     VideoSwin_T        CVPR'22 +0.1202 (p=0.0000) 75w/22l (p=0.0000) +0.1200 (p=0.0000) 82w/14l (p=0.0000)
+        MViTv2_S        CVPR'22 +0.1264 (p=0.0000) 76w/20l (p=0.0000) +0.1261 (p=0.0000) 88w/17l (p=0.0000)
+
+--- WITHIN-DOMAIN TWO-CLASS BREAKDOWN (UCF-Crime N=101 & XD-Violence N=153) ---
+           Model          Venue  UCF_ROC  UCF_PR  XD_ROC  XD_PR
+  Nano3D_Edge_v3      Ours (v3)   0.8007  0.5594  0.7474 0.2429
+Nano3D_v4_Stable      Ours (v4)   0.8182  0.5315  0.7883 0.3077
+  Nano3D_v3_Full      Ours (v3)   0.7360  0.3936  0.8320 0.5564
+  Nano3D_v2_TDMG      Ours (v2)   0.8199  0.5827  0.8320 0.5827
+Nano3D_v1_Anchor      Ours (v1)   0.8173  0.4810  0.7176 0.2818
+      MoViNet_A0        CVPR'21   0.6635  0.3124  0.8733 0.5166
+     R2Plus1D_18        CVPR'18   0.6556  0.2177  0.7230 0.3023
+             S3D ECCV'18 (FP32)   0.6556  0.2508  0.6876 0.1507
+   MGFN_Lite_E2E        AAAI'23   0.6412  0.3335  0.7975 0.3862
+ UR_DMU_Lite_E2E        AAAI'23   0.6298  0.2602  0.8286 0.3361
+VideoMamba_Micro        ECCV'24   0.5586  0.1701  0.8386 0.5202
+     VideoSwin_T        CVPR'22   0.3505  0.1710  0.4841 0.0898
+        MViTv2_S        CVPR'22   0.3711  0.1748  0.5206 0.1136

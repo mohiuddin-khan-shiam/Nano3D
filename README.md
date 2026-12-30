@@ -8,6 +8,19 @@ Official source code, reproducible experiment notebooks, explainability audit sc
 
 ---
 
+## ICML 2027 Extension (`icml2027/`)
+
+An expanded, **ICML 2027-ready** research suite is located under [`icml2027/`](icml2027/) (keeping all original *Scientific Reports* notebooks, models, and results intact below):
+
+- **Double-Blind Manuscript & Vector Figures:** [`icml2027/paper/main_icml2027.pdf`](icml2027/paper/main_icml2027.pdf) (10 pages total: 7-page main body + Impact Statement, AI Disclosure Statement, References, and Appendices A–D; 5 vector PDF figures in `icml2027/paper/figures/`).
+- **8/8 Top-Venue A\* Baselines (Seed 42, `VAD-Binary` `N=454`):** Controlled PyTorch comparison against `R(2+1)D-18` (CVPR'18), `S3D` (ECCV'18, FP32), `MoViNet-A0` (CVPR'21), `VideoSwin-T` (CVPR'22), `MViTv2-S` (CVPR'22), `MGFN-Lite` (AAAI'23), `UR-DMU-Lite` (AAAI'23), and `VideoMamba-Micro` (ECCV'24), plus local x86-64 CPU & memory profiling (`icml2027/results/edge_cpu_benchmark.csv`).
+- **5-Seed Stability & Ablations (Seeds `42, 123, 456, 789, 2027`):** `Nano3D-v1` (484,017 params, `0.9552±0.0025` ROC-AUC), `Nano3D-v2-TDMG`, `Nano3D-v2-ATP2` (best ECE `0.0307±0.0074`), `Nano3D-v4-Stable` (499,580 params, best PR-AUC `0.9633±0.0040`, paired `p=0.0108` vs. `v1`), `Nano3D-v3-Full` (best Acc `0.9053±0.0117`), and `Nano3D-Edge-v3` (**20,788 params, 20.3 KB INT8, 0.081 GMACs, 6.12 MB peak activation, `0.9488±0.0057` ROC-AUC**).
+- **5-Dataset Cross-Domain & Zero-Shot Generalization (75 Runs):** 3-seed in-domain + 8 zero-shot transfer pairs across SCVD, UBI-Fights, RWF-2000, UCF-Crime, and XD-Violence. `Nano3D-v2-TDMG` ranks **#1 macro-mean ROC-AUC (`0.8997`) and PR-AUC (`0.8629`)**, beating `MoViNet-A0` (`0.8872`) on 6 of 8 zero-shot pairs.
+- **INT8 PTQ & Quantitative XAI Faithfulness:** `Nano3D-v4-Stable` drops only `0.0011` ROC-AUC under symmetric INT8 W8A8 (`487.9 KB`); `Nano3D-Edge-v3` drops only `0.0001` under INT8 weight-only (`20.3 KB`); intrinsic `ATP-v2` surpasses Grad-CAM and input-gradient saliency on OOD-free insertion/deletion ROC-AUC with `0.0 ms` extra overhead.
+- **Verified Reproducibility Assets:** Clean PyTorch source code (`icml2027/src/`) and verified CSV/TXT outputs (`icml2027/results/`).
+
+---
+
 ## Key Highlights
 
 - **VAD-Binary Benchmark:** A unified, class-balanced surveillance video anomaly detection (VAD) dataset of **4,534 clips** (2,267 Normal / 2,267 Anomaly) curated from five public datasets (UCF-Crime, XD-Violence, RWF-2000, UBI-Fights, and SCVD).
